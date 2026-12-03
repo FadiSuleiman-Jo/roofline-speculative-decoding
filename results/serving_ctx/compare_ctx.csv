@@ -1,0 +1,13 @@
+regime,users,policy,repeats,tok_s,tok_s_runs,speedup,lat_p99,mean_k,heads_off_busy
+short,16,fixed_0,2,241.6,239 244,1.0,6.5,0,
+short,16,adaptive,2,340.0,351 329,1.407,4.71,3.04,
+short,16,adaptive_ctx,2,351.2,348 354,1.453,4.75,3.18,
+short,64,fixed_0,2,638.1,629 647,1.0,10.76,0,1.0
+short,64,adaptive,2,720.4,716 725,1.129,10.16,1.72,0.051
+short,64,adaptive_ctx,2,722.8,726 720,1.133,10.01,1.52,0.5
+long,16,fixed_0,2,195.1,195 195,1.0,8.15,0,
+long,16,adaptive,2,221.1,219 223,1.133,7.42,3.2,
+long,16,adaptive_ctx,2,218.1,215 221,1.118,7.53,3.43,
+long,64,fixed_0,2,329.5,330 329,1.0,18.09,0,1.0
+long,64,adaptive,2,345.4,347 344,1.048,18.07,1.54,0.115
+long,64,adaptive_ctx,2,350.0,354 346,1.062,17.61,1.76,0.0

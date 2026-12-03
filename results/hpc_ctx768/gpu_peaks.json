@@ -1,0 +1,7 @@
+{
+  "bandwidth_gbs": 301.28190611809293,
+  "matmul_tflops": 28.24638757828013,
+  "op_launch_us": 7.411281601525843,
+  "sync_roundtrip_us": 112.92494438239373,
+  "ridge_flops_per_byte": 93.7540124537331
+}

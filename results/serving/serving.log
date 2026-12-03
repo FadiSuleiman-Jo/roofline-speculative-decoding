@@ -1,0 +1,137 @@
+===== 2026-11-29 20:41:23  serve_bench.py  heads=runs/night1/teacher_kl_ml/final.pt
+hardware: {'python': '3.12.7', 'torch': '2.14.1+cu130', 'transformers': '5.22.2', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3060', 'vram_gib': 12.0, 'cuda': '13.0', 'bf16': True, 'memory': {'total_gib': 12.0, 'free_at_start_gib': 10.96, 'cap_gib': 10.46}}
+4 client processes started in 3.7 s; regimes {'short': ['wikitext', 'gsm8k'], 'long': ['mmlu_pro', 'supergpqa']}; concurrency [1, 4, 16, 64]; continuous ['fixed_0', 'fixed_3', 'lookup_batch', 'adaptive']; static ['fixed_0', 'adaptive']; 2 repeats; prefill bucket (<= 4096 tokens per pass)
+
+short: groups ['wikitext', 'gsm8k'], 128 prompts (mean 193, max 333 tokens), pool 64 rows x 471 columns = 3.22 GiB
+  short  C=1   continuous fixed_0       rep 0:     30.8 tok/s  latency p50   3.43 s p99   4.12 s  TTFT p50  0.058 s  active   1.0  k 0.00  work eff 1.0  attn eff 1.0  GPU busy 100%  ok
+  short  C=1   continuous fixed_3       rep 0:     53.8 tok/s  latency p50   1.80 s p99   2.71 s  TTFT p50  0.058 s  active   1.0  k 3.00  work eff 0.5058  attn eff 1.0  GPU busy 100%  ok
+  short  C=1   continuous lookup_batch  rep 0:     52.4 tok/s  latency p50   1.91 s p99   2.65 s  TTFT p50  0.053 s  active   1.0  k 3.00  work eff 0.5058  attn eff 1.0  GPU busy 100%  ok
+  short  C=1   continuous adaptive      rep 0:     54.9 tok/s  latency p50   1.85 s p99   2.58 s  TTFT p50  0.051 s  active   1.0  k 3.02  work eff 0.5038  attn eff 1.0  GPU busy 100%  ok
+  short  C=1   static     fixed_0       rep 0:     33.1 tok/s  latency p50   3.15 s p99   3.85 s  TTFT p50  0.071 s  active   1.0  k 0.00  work eff 1.0  attn eff   GPU busy 99%  ok
+  short  C=1   static     adaptive      rep 0:     52.9 tok/s  latency p50   1.88 s p99   2.73 s  TTFT p50  0.071 s  active   1.0  k 3.10  work eff 0.4952  attn eff   GPU busy 99%  ok
+  short  C=1   static     adaptive      rep 1:     52.8 tok/s  latency p50   1.87 s p99   2.74 s  TTFT p50  0.072 s  active   1.0  k 3.10  work eff 0.4952  attn eff   GPU busy 99%  ok
+  short  C=1   static     fixed_0       rep 1:     31.2 tok/s  latency p50   3.35 s p99   4.17 s  TTFT p50  0.072 s  active   1.0  k 0.00  work eff 1.0  attn eff   GPU busy 99%  ok
+  short  C=1   continuous adaptive      rep 1:     52.8 tok/s  latency p50   1.95 s p99   2.68 s  TTFT p50  0.054 s  active   1.0  k 3.02  work eff 0.5038  attn eff 1.0  GPU busy 100%  ok
+  short  C=1   continuous lookup_batch  rep 1:     53.0 tok/s  latency p50   1.89 s p99   2.67 s  TTFT p50  0.051 s  active   1.0  k 3.00  work eff 0.5058  attn eff 1.0  GPU busy 100%  ok
+  short  C=1   continuous fixed_3       rep 1:     53.9 tok/s  latency p50   1.88 s p99   2.66 s  TTFT p50  0.051 s  active   1.0  k 3.00  work eff 0.5058  attn eff 1.0  GPU busy 100%  ok
+  short  C=1   continuous fixed_0       rep 1:     30.2 tok/s  latency p50   3.48 s p99   4.25 s  TTFT p50  0.051 s  active   1.0  k 0.00  work eff 1.0  attn eff 1.0  GPU busy 100%  ok
+  short  C=4   continuous fixed_0       rep 0:     94.2 tok/s  latency p50   3.04 s p99   4.68 s  TTFT p50  0.115 s  active   3.5  k 0.00  work eff 1.0  attn eff 0.8719  GPU busy 100%  ok
+  short  C=4   continuous fixed_3       rep 0:    148.0 tok/s  latency p50   1.93 s p99   3.14 s  TTFT p50  0.091 s  active   3.6  k 3.00  work eff 0.4192  attn eff 0.8465  GPU busy 100%  ok
+  short  C=4   continuous lookup_batch  rep 0:    153.8 tok/s  latency p50   1.89 s p99   3.06 s  TTFT p50  0.089 s  active   3.6  k 3.90  work eff 0.3475  attn eff 0.8453  GPU busy 100%  ok
+  short  C=4   continuous adaptive      rep 0:    151.8 tok/s  latency p50   1.92 s p99   3.02 s  TTFT p50  0.081 s  active   3.6  k 3.92  work eff 0.3515  attn eff 0.8355  GPU busy 100%  ok
+  short  C=4   static     fixed_0       rep 0:     95.7 tok/s  latency p50   3.09 s p99   4.46 s  TTFT p50  0.192 s  active   4.0  k 0.00  work eff 0.7993  attn eff   GPU busy 99%  ok
+  short  C=4   static     adaptive      rep 0:    125.1 tok/s  latency p50   2.59 s p99   3.39 s  TTFT p50  0.194 s  active   4.0  k 4.00  work eff 0.2534  attn eff   GPU busy 99%  ok
+  short  C=4   static     adaptive      rep 1:    125.5 tok/s  latency p50   2.60 s p99   3.33 s  TTFT p50  0.192 s  active   4.0  k 4.00  work eff 0.2534  attn eff   GPU busy 99%  ok
+  short  C=4   static     fixed_0       rep 1:     94.5 tok/s  latency p50   3.11 s p99   4.57 s  TTFT p50  0.192 s  active   4.0  k 0.00  work eff 0.7993  attn eff   GPU busy 99%  ok
+  short  C=4   continuous adaptive      rep 1:    151.4 tok/s  latency p50   1.90 s p99   2.96 s  TTFT p50  0.087 s  active   3.6  k 3.97  work eff 0.3419  attn eff 0.8491  GPU busy 100%  ok
+  short  C=4   continuous lookup_batch  rep 1:    144.2 tok/s  latency p50   1.98 s p99   3.24 s  TTFT p50  0.089 s  active   3.5  k 3.84  work eff 0.3425  attn eff 0.8488  GPU busy 100%  ok
+  short  C=4   continuous fixed_3       rep 1:    148.2 tok/s  latency p50   1.90 s p99   3.16 s  TTFT p50  0.081 s  active   3.6  k 3.00  work eff 0.4192  attn eff 0.8471  GPU busy 100%  ok
+  short  C=4   continuous fixed_0       rep 1:     95.3 tok/s  latency p50   2.96 s p99   4.63 s  TTFT p50  0.086 s  active   3.5  k 0.00  work eff 1.0  attn eff 0.8722  GPU busy 100%  ok
+  short  C=16  continuous fixed_0       rep 0:    258.9 tok/s  latency p50   3.12 s p99   6.21 s  TTFT p50  0.102 s  active  10.8  k 0.00  work eff 1.0  attn eff 0.7222  GPU busy 100%  ok
+  short  C=16  continuous fixed_3       rep 0:    369.9 tok/s  latency p50   2.29 s p99   4.35 s  TTFT p50  0.117 s  active  10.3  k 3.00  work eff 0.4369  attn eff 0.6873  GPU busy 100%  ok
+  short  C=16  continuous lookup_batch  rep 0:    376.7 tok/s  latency p50   2.31 s p99   4.45 s  TTFT p50  0.133 s  active  10.8  k 3.20  work eff 0.4264  attn eff 0.6807  GPU busy 100%  ok
+  short  C=16  continuous adaptive      rep 0:    365.6 tok/s  latency p50   2.32 s p99   4.43 s  TTFT p50  0.139 s  active  10.4  k 3.09  work eff 0.4304  attn eff 0.6969  GPU busy 100%  ok
+  short  C=16  static     fixed_0       rep 0:    245.2 tok/s  latency p50   4.88 s p99   4.93 s  TTFT p50  0.771 s  active  16.0  k 0.00  work eff 0.5828  attn eff   GPU busy 100%  ok
+  short  C=16  static     adaptive      rep 0:    330.5 tok/s  latency p50   3.57 s p99   4.14 s  TTFT p50  0.774 s  active  16.0  k 3.00  work eff 0.2467  attn eff   GPU busy 99%  ok
+  short  C=16  static     adaptive      rep 1:    330.3 tok/s  latency p50   3.58 s p99   4.13 s  TTFT p50  0.776 s  active  16.0  k 3.00  work eff 0.2467  attn eff   GPU busy 99%  ok
+  short  C=16  static     fixed_0       rep 1:    247.7 tok/s  latency p50   4.84 s p99   4.87 s  TTFT p50  0.773 s  active  16.0  k 0.00  work eff 0.5828  attn eff   GPU busy 100%  ok
+  short  C=16  continuous adaptive      rep 1:    372.4 tok/s  latency p50   2.20 s p99   4.22 s  TTFT p50  0.119 s  active  10.0  k 3.06  work eff 0.4323  attn eff 0.6874  GPU busy 100%  ok
+  short  C=16  continuous lookup_batch  rep 1:    381.6 tok/s  latency p50   2.21 s p99   4.10 s  TTFT p50  0.131 s  active  10.4  k 3.17  work eff 0.4216  attn eff 0.69  GPU busy 100%  ok
+  short  C=16  continuous fixed_3       rep 1:    378.7 tok/s  latency p50   2.20 s p99   4.20 s  TTFT p50  0.125 s  active  10.2  k 3.00  work eff 0.4346  attn eff 0.6871  GPU busy 100%  ok
+  short  C=16  continuous fixed_0       rep 1:    266.0 tok/s  latency p50   3.06 s p99   5.95 s  TTFT p50  0.099 s  active  10.8  k 0.00  work eff 1.0  attn eff 0.7226  GPU busy 100%  ok
+  short  C=64  continuous fixed_0       rep 0:    683.7 tok/s  latency p50   4.98 s p99  10.24 s  TTFT p50  0.151 s  active  39.3  k 0.00  work eff 1.0  attn eff 0.5982  GPU busy 100%  ok
+  short  C=64  continuous fixed_3       rep 0:    682.6 tok/s  latency p50   5.20 s p99  11.77 s  TTFT p50  0.241 s  active  40.5  k 3.00  work eff 0.4128  attn eff 0.558  GPU busy 100%  ok
+  short  C=64  continuous lookup_batch  rep 0:    742.1 tok/s  latency p50   4.86 s p99  10.31 s  TTFT p50  0.168 s  active  43.2  k 0.91  work eff 0.8753  attn eff 0.5936  GPU busy 100%  ok
+  short  C=64  continuous adaptive      rep 0:    751.0 tok/s  latency p50   4.75 s p99  10.55 s  TTFT p50  0.142 s  active  43.3  k 0.98  work eff 0.8481  attn eff 0.5954  GPU busy 100%  ok
+  short  C=64  static     fixed_0       rep 0:    620.2 tok/s  latency p50   7.99 s p99   8.07 s  TTFT p50  3.157 s  active  64.0  k 0.00  work eff 0.5912  attn eff   GPU busy 100%  ok
+  short  C=64  static     adaptive      rep 0:    598.9 tok/s  latency p50   8.13 s p99   8.37 s  TTFT p50  3.163 s  active  64.0  k 0.00  work eff 0.5912  attn eff   GPU busy 100%  ok
+  short  C=64  static     adaptive      rep 1:    593.2 tok/s  latency p50   8.17 s p99   8.90 s  TTFT p50  3.252 s  active  64.0  k 0.00  work eff 0.5912  attn eff   GPU busy 100%  ok
+  short  C=64  static     fixed_0       rep 1:    593.8 tok/s  latency p50   8.29 s p99   8.63 s  TTFT p50  3.328 s  active  64.0  k 0.00  work eff 0.5912  attn eff   GPU busy 100%  ok
+  short  C=64  continuous adaptive      rep 1:    691.7 tok/s  latency p50   5.12 s p99  11.21 s  TTFT p50  0.152 s  active  42.5  k 1.02  work eff 0.8559  attn eff 0.5934  GPU busy 100%  ok
+  short  C=64  continuous lookup_batch  rep 1:    705.5 tok/s  latency p50   5.15 s p99  10.69 s  TTFT p50  0.173 s  active  43.0  k 0.92  work eff 0.8744  attn eff 0.5925  GPU busy 100%  ok
+  short  C=64  continuous fixed_3       rep 1:    645.7 tok/s  latency p50   5.48 s p99  12.55 s  TTFT p50  0.238 s  active  40.2  k 3.00  work eff 0.4166  attn eff 0.5593  GPU busy 100%  ok
+  short  C=64  continuous fixed_0       rep 1:    643.7 tok/s  latency p50   5.24 s p99  10.64 s  TTFT p50  0.155 s  active  38.5  k 0.00  work eff 1.0  attn eff 0.5986  GPU busy 100%  ok
+
+long: groups ['mmlu_pro', 'supergpqa'], 128 prompts (mean 475, max 1005 tokens), pool 40 rows x 1143 columns = 4.88 GiB
+  long   C=1   continuous fixed_0       rep 0:     28.3 tok/s  latency p50   2.24 s p99   4.59 s  TTFT p50  0.085 s  active   1.0  k 0.00  work eff 1.0  attn eff 1.0  GPU busy 100%  ok
+  long   C=1   continuous fixed_3       rep 0:     36.8 tok/s  latency p50   1.69 s p99   3.44 s  TTFT p50  0.082 s  active   1.0  k 3.00  work eff 0.3494  attn eff 1.0  GPU busy 100%  ok
+  long   C=1   continuous lookup_batch  rep 0:     36.8 tok/s  latency p50   1.66 s p99   3.46 s  TTFT p50  0.081 s  active   1.0  k 3.00  work eff 0.3494  attn eff 1.0  GPU busy 100%  ok
+  long   C=1   continuous adaptive      rep 0:     36.9 tok/s  latency p50   1.70 s p99   3.45 s  TTFT p50  0.083 s  active   1.0  k 3.00  work eff 0.3494  attn eff 1.0  GPU busy 100%  ok
+  long   C=1   static     fixed_0       rep 0:     32.2 tok/s  latency p50   1.96 s p99   3.99 s  TTFT p50  0.100 s  active   1.0  k 0.00  work eff 1.0  attn eff   GPU busy 99%  ok
+  long   C=1   static     adaptive      rep 0:     35.0 tok/s  latency p50   1.71 s p99   3.80 s  TTFT p50  0.102 s  active   1.0  k 3.00  work eff 0.3494  attn eff   GPU busy 99%  ok
+  long   C=1   static     adaptive      rep 1:     35.6 tok/s  latency p50   1.75 s p99   3.58 s  TTFT p50  0.101 s  active   1.0  k 3.00  work eff 0.3494  attn eff   GPU busy 99%  ok
+  long   C=1   static     fixed_0       rep 1:     31.2 tok/s  latency p50   2.03 s p99   4.13 s  TTFT p50  0.105 s  active   1.0  k 0.00  work eff 1.0  attn eff   GPU busy 99%  ok
+  long   C=1   continuous adaptive      rep 1:     36.7 tok/s  latency p50   1.68 s p99   3.46 s  TTFT p50  0.084 s  active   1.0  k 3.00  work eff 0.3494  attn eff 1.0  GPU busy 100%  ok
+  long   C=1   continuous lookup_batch  rep 1:     35.8 tok/s  latency p50   1.73 s p99   3.56 s  TTFT p50  0.087 s  active   1.0  k 3.00  work eff 0.3494  attn eff 1.0  GPU busy 100%  ok
+  long   C=1   continuous fixed_3       rep 1:     35.2 tok/s  latency p50   1.76 s p99   3.71 s  TTFT p50  0.086 s  active   1.0  k 3.00  work eff 0.3494  attn eff 1.0  GPU busy 100%  ok
+  long   C=1   continuous fixed_0       rep 1:     29.1 tok/s  latency p50   2.21 s p99   4.36 s  TTFT p50  0.083 s  active   1.0  k 0.00  work eff 1.0  attn eff 1.0  GPU busy 100%  ok
+  long   C=4   continuous fixed_0       rep 0:     59.1 tok/s  latency p50   2.38 s p99   5.41 s  TTFT p50  0.122 s  active   2.3  k 0.00  work eff 1.0  attn eff 0.8339  GPU busy 100%  ok
+  long   C=4   continuous fixed_3       rep 0:     70.8 tok/s  latency p50   1.79 s p99   4.73 s  TTFT p50  0.132 s  active   2.2  k 3.00  work eff 0.3481  attn eff 0.838  GPU busy 100%  ok
+  long   C=4   continuous lookup_batch  rep 0:     71.5 tok/s  latency p50   1.82 s p99   4.58 s  TTFT p50  0.125 s  active   2.2  k 3.34  work eff 0.3109  attn eff 0.8374  GPU busy 100%  ok
+  long   C=4   continuous adaptive      rep 0:     70.7 tok/s  latency p50   1.79 s p99   4.82 s  TTFT p50  0.130 s  active   2.2  k 3.34  work eff 0.3061  attn eff 0.8376  GPU busy 100%  ok
+  long   C=4   static     fixed_0       rep 0:     60.9 tok/s  latency p50   4.76 s p99   4.77 s  TTFT p50  0.410 s  active   4.0  k 0.00  work eff 0.5697  attn eff   GPU busy 99%  ok
+  long   C=4   static     adaptive      rep 0:     69.1 tok/s  latency p50   3.71 s p99   4.58 s  TTFT p50  0.361 s  active   4.0  k 4.00  work eff 0.1516  attn eff   GPU busy 99%  ok
+  long   C=4   static     adaptive      rep 1:     68.7 tok/s  latency p50   3.89 s p99   4.53 s  TTFT p50  0.361 s  active   4.0  k 4.00  work eff 0.1516  attn eff   GPU busy 99%  ok
+  long   C=4   static     fixed_0       rep 1:     61.3 tok/s  latency p50   4.68 s p99   4.87 s  TTFT p50  0.360 s  active   4.0  k 0.00  work eff 0.5697  attn eff   GPU busy 99%  ok
+  long   C=4   continuous adaptive      rep 1:     71.2 tok/s  latency p50   1.77 s p99   4.72 s  TTFT p50  0.126 s  active   2.2  k 3.33  work eff 0.3061  attn eff 0.8376  GPU busy 100%  ok
+  long   C=4   continuous lookup_batch  rep 1:     68.8 tok/s  latency p50   1.78 s p99   4.80 s  TTFT p50  0.130 s  active   2.1  k 3.32  work eff 0.3061  attn eff 0.8376  GPU busy 100%  ok
+  long   C=4   continuous fixed_3       rep 1:     70.3 tok/s  latency p50   1.80 s p99   4.75 s  TTFT p50  0.129 s  active   2.1  k 3.00  work eff 0.3475  attn eff 0.8367  GPU busy 100%  ok
+  long   C=4   continuous fixed_0       rep 1:     59.0 tok/s  latency p50   2.40 s p99   5.51 s  TTFT p50  0.125 s  active   2.3  k 0.00  work eff 1.0  attn eff 0.8339  GPU busy 100%  ok
+  long   C=16  continuous fixed_0       rep 0:    193.9 tok/s  latency p50   3.24 s p99   8.26 s  TTFT p50  0.177 s  active  10.0  k 0.00  work eff 1.0  attn eff 0.6428  GPU busy 100%  ok
+  long   C=16  continuous fixed_3       rep 0:    228.1 tok/s  latency p50   2.82 s p99   7.22 s  TTFT p50  0.217 s  active   9.7  k 3.00  work eff 0.3463  attn eff 0.6088  GPU busy 100%  ok
+  long   C=16  continuous lookup_batch  rep 0:    233.0 tok/s  latency p50   2.84 s p99   7.15 s  TTFT p50  0.197 s  active   9.6  k 3.33  work eff 0.3344  attn eff 0.6125  GPU busy 100%  ok
+  long   C=16  continuous adaptive      rep 0:    226.8 tok/s  latency p50   2.77 s p99   7.22 s  TTFT p50  0.176 s  active   9.4  k 3.21  work eff 0.3439  attn eff 0.6149  GPU busy 100%  ok
+  long   C=16  static     fixed_0       rep 0:    161.8 tok/s  latency p50   6.09 s p99   6.96 s  TTFT p50  1.877 s  active  16.0  k 0.00  work eff 0.4962  attn eff   GPU busy 100%  ok
+  long   C=16  static     adaptive      rep 0:    179.1 tok/s  latency p50   5.57 s p99   6.09 s  TTFT p50  1.876 s  active  16.0  k 3.00  work eff 0.1719  attn eff   GPU busy 100%  ok
+  long   C=16  static     adaptive      rep 1:    178.4 tok/s  latency p50   5.63 s p99   6.02 s  TTFT p50  1.796 s  active  16.0  k 3.00  work eff 0.1719  attn eff   GPU busy 100%  ok
+  long   C=16  static     fixed_0       rep 1:    165.9 tok/s  latency p50   5.95 s p99   6.82 s  TTFT p50  1.819 s  active  16.0  k 0.00  work eff 0.4962  attn eff   GPU busy 100%  ok
+  long   C=16  continuous adaptive      rep 1:    233.7 tok/s  latency p50   2.66 s p99   7.15 s  TTFT p50  0.208 s  active   9.3  k 3.21  work eff 0.3405  attn eff 0.6134  GPU busy 100%  ok
+  long   C=16  continuous lookup_batch  rep 1:    229.6 tok/s  latency p50   2.78 s p99   7.15 s  TTFT p50  0.193 s  active   9.5  k 3.35  work eff 0.3334  attn eff 0.6107  GPU busy 100%  ok
+  long   C=16  continuous fixed_3       rep 1:    232.4 tok/s  latency p50   2.80 s p99   7.27 s  TTFT p50  0.197 s  active   9.5  k 3.00  work eff 0.3522  attn eff 0.6154  GPU busy 100%  ok
+  long   C=16  continuous fixed_0       rep 1:    206.1 tok/s  latency p50   3.16 s p99   7.73 s  TTFT p50  0.184 s  active  10.1  k 0.00  work eff 1.0  attn eff 0.6412  GPU busy 100%  ok
+  long   C=64  continuous fixed_0       rep 0:    331.9 tok/s  latency p50   8.34 s p99  18.10 s  TTFT p50  3.506 s  active  28.1  k 0.00  work eff 1.0  attn eff 0.574  GPU busy 100%  ok
+  long   C=64  continuous fixed_3       rep 0:    333.7 tok/s  latency p50   8.29 s p99  18.80 s  TTFT p50  3.757 s  active  30.8  k 3.00  work eff 0.3461  attn eff 0.5745  GPU busy 100%  ok
+  long   C=64  continuous lookup_batch  rep 0:    350.6 tok/s  latency p50   8.12 s p99  17.93 s  TTFT p50  3.535 s  active  30.8  k 0.98  work eff 0.7791  attn eff 0.5722  GPU busy 100%  ok
+  long   C=64  continuous adaptive      rep 0:    348.3 tok/s  latency p50   8.12 s p99  17.78 s  TTFT p50  3.592 s  active  30.6  k 0.78  work eff 0.8772  attn eff 0.5713  GPU busy 100%  ok
+  long   C=64  static     fixed_0       rep 0:    214.0 tok/s  latency p50  16.91 s p99  17.15 s  TTFT p50 11.687 s  active  33.9  k 0.00  work eff 0.4374  attn eff   GPU busy 100%  OOM
+  long   C=64  static     adaptive      rep 0:    208.2 tok/s  latency p50  17.20 s p99  17.82 s  TTFT p50 11.794 s  active  33.8  k 0.01  work eff 0.4347  attn eff   GPU busy 100%  OOM
+  long   C=64  static     adaptive      rep 1:    199.3 tok/s  latency p50  17.95 s p99  18.71 s  TTFT p50 12.339 s  active  33.8  k 0.01  work eff 0.434  attn eff   GPU busy 100%  OOM
+  long   C=64  static     fixed_0       rep 1:    206.1 tok/s  latency p50  17.37 s p99  18.01 s  TTFT p50 11.931 s  active  33.9  k 0.00  work eff 0.4374  attn eff   GPU busy 100%  OOM
+  long   C=64  continuous adaptive      rep 1:    328.0 tok/s  latency p50   8.58 s p99  19.17 s  TTFT p50  3.661 s  active  29.4  k 0.88  work eff 0.8561  attn eff 0.5736  GPU busy 100%  ok
+  long   C=64  continuous lookup_batch  rep 1:    332.6 tok/s  latency p50   8.55 s p99  18.80 s  TTFT p50  3.727 s  active  30.1  k 1.01  work eff 0.789  attn eff 0.5723  GPU busy 100%  ok
+  long   C=64  continuous fixed_3       rep 1:    320.2 tok/s  latency p50   8.94 s p99  20.81 s  TTFT p50  3.990 s  active  30.7  k 3.00  work eff 0.347  attn eff 0.5733  GPU busy 100%  ok
+  long   C=64  continuous fixed_0       rep 1:    308.7 tok/s  latency p50   8.76 s p99  19.19 s  TTFT p50  3.875 s  active  27.6  k 0.00  work eff 1.0  attn eff 0.574  GPU busy 100%  ok
+
+mean over repeats; throughput relative to continuous batching with plain decoding (k=0) at the same users; latency p99 in seconds
+  short  users          cont k0          cont k3      cont lookup    cont adaptive          stat k0    stat adaptive
+             1     1.00x   4.2s     1.77x   2.7s     1.73x   2.7s     1.77x   2.6s     1.06x   4.0s     1.73x   2.7s
+             4     1.00x   4.7s     1.56x   3.2s     1.57x   3.1s     1.60x   3.0s     1.00x   4.5s     1.32x   3.4s
+            16     1.00x   6.1s     1.43x   4.3s     1.44x   4.3s     1.41x   4.3s     0.94x   4.9s     1.26x   4.1s
+            64     1.00x  10.4s     1.00x  12.2s     1.09x  10.5s     1.09x  10.9s     0.91x   8.3s     0.90x   8.6s
+  long   users          cont k0          cont k3      cont lookup    cont adaptive          stat k0    stat adaptive
+             1     1.00x   4.5s     1.26x   3.6s     1.27x   3.5s     1.28x   3.5s     1.11x   4.1s     1.23x   3.7s
+             4     1.00x   5.5s     1.19x   4.7s     1.19x   4.7s     1.20x   4.8s     1.04x   4.8s     1.17x   4.6s
+            16     1.00x   8.0s     1.15x   7.2s     1.16x   7.1s     1.15x   7.2s     0.82x   6.9s     0.89x   6.1s
+            64     1.00x  18.6s     1.02x  19.8s     1.07x  18.4s     1.06x  18.5s      nanx   nans      nanx   nans
+
+ramp (short): 2 users for 100 s, +10 from 20 to 80 s, +36 from 40 to 60 s (peak 48 users, pool 64 rows)
+  short  C=48  continuous fixed_0       rep 0:    281.1 tok/s  latency p50   4.03 s p99   8.77 s  TTFT p50  0.104 s  active  12.3  k 0.00  work eff 1.0  attn eff 0.6547  GPU busy 100%  ok
+          0-   20 s: active   2.0  k 0.00 (min 0, max 0)  latency p50 2.53 s  (16 requests sent)
+         20-   40 s: active  11.8  k 0.00 (min 0, max 0)  latency p50 3.69 s  (77 requests sent)
+         40-   60 s: active  47.1  k 0.00 (min 0, max 0)  latency p50 4.78 s  (199 requests sent)
+         60-   80 s: active  14.9  k 0.00 (min 0, max 0)  latency p50 3.50 s  (66 requests sent)
+         80-  100 s: active   3.0  k 0.00 (min 0, max 0)  latency p50 2.58 s  (16 requests sent)
+  short  C=48  continuous fixed_3       rep 0:    352.0 tok/s  latency p50   3.00 s p99   8.85 s  TTFT p50  0.138 s  active  12.9  k 3.00  work eff 0.4347  attn eff 0.6305  GPU busy 100%  ok
+          0-   20 s: active   2.0  k 3.00 (min 3, max 3)  latency p50 1.66 s  (25 requests sent)
+         20-   40 s: active  11.7  k 3.00 (min 3, max 3)  latency p50 2.55 s  (104 requests sent)
+         40-   60 s: active  46.4  k 3.00 (min 3, max 3)  latency p50 5.02 s  (198 requests sent)
+         60-   80 s: active  14.8  k 3.00 (min 3, max 3)  latency p50 2.41 s  (98 requests sent)
+         80-  100 s: active   2.6  k 3.00 (min 3, max 3)  latency p50 1.65 s  (22 requests sent)
+  short  C=48  continuous adaptive      rep 0:    363.0 tok/s  latency p50   3.06 s p99   7.51 s  TTFT p50  0.123 s  active  12.2  k 3.11  work eff 0.5325  attn eff 0.6285  GPU busy 100%  ok
+          0-   20 s: active   2.0  k 3.71 (min 3, max 4)  latency p50 1.62 s  (25 requests sent)
+         20-   40 s: active  11.7  k 3.00 (min 3, max 4)  latency p50 2.66 s  (102 requests sent)
+         40-   60 s: active  46.7  k 1.02 (min 1, max 3)  latency p50 4.61 s  (223 requests sent)
+         60-   80 s: active  14.5  k 2.81 (min 1, max 3)  latency p50 2.47 s  (95 requests sent)
+         80-  100 s: active   2.5  k 3.95 (min 3, max 4)  latency p50 1.48 s  (21 requests sent)
+
+wrote results/serving/: runs.csv, requests.csv, steps.csv.gz, ramp_*.csv, serving_meta.json (then: python plot_hpc.py)

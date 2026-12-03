@@ -1,0 +1,62 @@
+Part 1: cost of a pass in context. Contexts measured: [256, 512, 768]
+  batch  k    T@256    T@512    T@768  ms per 1k ctx  leave-one-out err
+      1  0     34.7     30.3     32.0          -5.26             -18.9%
+      1  1     42.3     38.2     38.5          -7.36             -11.4%
+      1  2     43.9     39.0     45.3           2.81             -25.6%
+      1  3     41.5     38.0     40.2          -2.46             -14.1%
+      1  4     40.8     38.3     40.0          -1.54             -10.2%
+      4  0     33.0     33.8     33.8           1.48              +2.0%
+      4  1     41.2     39.2     42.5           2.50             -13.0%
+      4  2     42.1     40.4     43.7           3.16             -12.2%
+      4  3     41.2     39.6     43.7           4.83             -13.7%
+      4  4     41.7     39.6     42.7           2.11             -12.6%
+     16  0     32.8     31.0     33.2           0.77             -12.1%
+     16  1     40.5     39.5     44.8           8.44             -15.8%
+     16  2     41.7     39.7     42.4           1.45             -11.3%
+     16  3     41.6     39.6     41.8           0.41              -9.8%
+     16  4     44.1     41.7     43.5          -1.14              -9.5%
+     64  0     33.2     43.9        -          41.77                   
+     64  1     58.2     57.8        -          -1.47                   
+     64  2     67.7     76.6        -          34.75                   
+     64  3     86.2     80.8        -         -21.28                   
+     64  4     91.8    100.2        -          33.06                   
+  leave-one-context-out prediction error: median 10.3%, max 25.6%
+  relative cost of drafting, T(B, k, L) / T(B, 0, L):
+    batch  1, k=1:  256: 1.22x,  512: 1.26x,  768: 1.21x
+    batch  1, k=2:  256: 1.27x,  512: 1.29x,  768: 1.42x
+    batch  1, k=3:  256: 1.20x,  512: 1.25x,  768: 1.26x
+    batch  1, k=4:  256: 1.18x,  512: 1.26x,  768: 1.25x
+    batch  4, k=1:  256: 1.25x,  512: 1.16x,  768: 1.26x
+    batch  4, k=2:  256: 1.27x,  512: 1.20x,  768: 1.29x
+    batch  4, k=3:  256: 1.25x,  512: 1.17x,  768: 1.29x
+    batch  4, k=4:  256: 1.26x,  512: 1.17x,  768: 1.26x
+    batch 16, k=1:  256: 1.23x,  512: 1.27x,  768: 1.35x
+    batch 16, k=2:  256: 1.27x,  512: 1.28x,  768: 1.28x
+    batch 16, k=3:  256: 1.27x,  512: 1.28x,  768: 1.26x
+    batch 16, k=4:  256: 1.34x,  512: 1.34x,  768: 1.31x
+    batch 64, k=1:  256: 1.75x,  512: 1.32x
+    batch 64, k=2:  256: 2.04x,  512: 1.74x
+    batch 64, k=3:  256: 2.60x,  512: 1.84x
+    batch 64, k=4:  256: 2.76x,  512: 2.28x
+
+Part 2: serving, adaptive (cost at the reference context) vs adaptive_ctx (cost at the context read)
+  short prompts, 16 users (plain decoding 242 tokens/s)
+    fixed_0           242 tokens/s (239 244)  1.000x plain  p99 6.5 s  mean k 0.00
+    adaptive          340 tokens/s (351 329)  1.407x plain  p99 4.7 s  mean k 3.04
+    adaptive_ctx      351 tokens/s (348 354)  1.453x plain  p99 4.8 s  mean k 3.18
+    adaptive_ctx vs adaptive: +3.3% throughput (repeats of one policy differ by up to 6.6% in this cell)
+  short prompts, 64 users (plain decoding 638 tokens/s)
+    fixed_0           638 tokens/s (629 647)  1.000x plain  p99 10.8 s  mean k 0.00  heads off in 100% of busy steps
+    adaptive          720 tokens/s (716 725)  1.129x plain  p99 10.2 s  mean k 1.72  heads off in 5% of busy steps
+    adaptive_ctx      723 tokens/s (726 720)  1.133x plain  p99 10.0 s  mean k 1.52  heads off in 50% of busy steps
+    adaptive_ctx vs adaptive: +0.3% throughput (repeats of one policy differ by up to 2.9% in this cell)
+  long prompts, 16 users (plain decoding 195 tokens/s)
+    fixed_0           195 tokens/s (195 195)  1.000x plain  p99 8.2 s  mean k 0.00
+    adaptive          221 tokens/s (219 223)  1.133x plain  p99 7.4 s  mean k 3.20
+    adaptive_ctx      218 tokens/s (215 221)  1.118x plain  p99 7.5 s  mean k 3.43
+    adaptive_ctx vs adaptive: -1.4% throughput (repeats of one policy differ by up to 2.7% in this cell)
+  long prompts, 64 users (plain decoding 329 tokens/s)
+    fixed_0           329 tokens/s (330 329)  1.000x plain  p99 18.1 s  mean k 0.00  heads off in 100% of busy steps
+    adaptive          345 tokens/s (347 344)  1.048x plain  p99 18.1 s  mean k 1.54  heads off in 12% of busy steps
+    adaptive_ctx      350 tokens/s (354 346)  1.062x plain  p99 17.6 s  mean k 1.76  heads off in 0% of busy steps
+    adaptive_ctx vs adaptive: +1.3% throughput (repeats of one policy differ by up to 2.2% in this cell)

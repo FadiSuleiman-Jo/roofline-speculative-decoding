@@ -1,0 +1,38 @@
+===== 2026-11-29 04:39:02  sim_controller.py  traces=results/eval_clean/acceptance_traces.pt cost=results/hpc/cost_table.csv
+
+Part 0: cost of a plain pass after the rows of a batch diverge (per-row path), 512-token context
+  batch  4: plain pass after divergence  36.33 ms
+  batch 16: plain pass after divergence  35.77 ms
+  batch 64: plain pass after divergence  44.62 ms
+  cost model (ms per pass, k=0..4 | plain after divergence):
+    batch  1:   30.3   38.2   39.0   38.0   38.3 |   30.3
+    batch  4:   33.8   39.2   40.4   39.6   39.6 |   36.3
+    batch 16:   31.0   39.5   39.7   39.6   41.7 |   35.8
+    batch 64:   43.9   57.8   76.6   80.8  100.2 |   44.6
+
+Part 1: tuning on prompts 64+ (wikitext 190, gsm8k 192, mmlu_pro 192, supergpqa 192 with traces); group-agnostic prior acceptance of heads 1..4: [0.4788, 0.3782, 0.3525, 0.3386]
+  144 adaptive settings to try
+  chosen: {'z': 1.0, 'margin': 0.0, 'probe_every': 0, 'decay': 1.0, 'prior_strength': 8.0}  (72 of 144 settings never more than 2% slower than plain decoding in any cell)
+
+Part 2: simulated decoding speedup over plain decoding on the tuning prompts (prompt pass excluded)
+    method             geo-mean   worst of oracle   per cell (group/batch)
+    fixed_0              1.000x  1.000x    84.0%   gsm8/1:1.00 gsm8/4:1.00 gsm8/16:1.00 gsm8/64:1.00 mmlu/1:1.00 mmlu/4:1.00 mmlu/16:1.00 mmlu/64:1.00 supe/1:1.00 supe/4:1.00 supe/16:1.00 supe/64:1.00 wiki/1:1.00 wiki/4:1.00 wiki/16:1.00 wiki/64:1.00
+    fixed_1              1.102x  0.921x    92.6%   gsm8/1:1.30 gsm8/4:1.41 gsm8/16:1.25 gsm8/64:1.18 mmlu/1:1.07 mmlu/4:1.18 mmlu/16:1.05 mmlu/64:0.97 supe/1:1.05 supe/4:1.15 supe/16:1.04 supe/64:0.92 wiki/1:1.04 wiki/4:1.14 wiki/16:1.04 wiki/64:0.95
+    fixed_2              1.082x  0.705x    90.9%   gsm8/1:1.50 gsm8/4:1.59 gsm8/16:1.43 gsm8/64:0.98 mmlu/1:1.11 mmlu/4:1.21 mmlu/16:1.09 mmlu/64:0.75 supe/1:1.07 supe/4:1.16 supe/16:1.07 supe/64:0.70 wiki/1:1.08 wiki/4:1.17 wiki/16:1.09 wiki/64:0.73
+    fixed_3              1.093x  0.668x    91.9%   gsm8/1:1.62 gsm8/4:1.69 gsm8/16:1.47 gsm8/64:0.95 mmlu/1:1.14 mmlu/4:1.24 mmlu/16:1.10 mmlu/64:0.71 supe/1:1.11 supe/4:1.19 supe/16:1.08 supe/64:0.67 wiki/1:1.12 wiki/4:1.20 wiki/16:1.10 wiki/64:0.69
+    fixed_4              1.025x  0.538x    86.1%   gsm8/1:1.64 gsm8/4:1.72 gsm8/16:1.42 gsm8/64:0.77 mmlu/1:1.14 mmlu/4:1.24 mmlu/16:1.05 mmlu/64:0.58 supe/1:1.10 supe/4:1.19 supe/16:1.03 supe/64:0.54 wiki/1:1.12 wiki/4:1.20 wiki/16:1.04 wiki/64:0.56
+    accept_only          1.087x  0.705x    91.3%   gsm8/1:1.56 gsm8/4:1.64 gsm8/16:1.45 gsm8/64:0.98 mmlu/1:1.11 mmlu/4:1.21 mmlu/16:1.09 mmlu/64:0.75 supe/1:1.07 supe/4:1.16 supe/16:1.07 supe/64:0.70 wiki/1:1.08 wiki/4:1.17 wiki/16:1.09 wiki/64:0.73
+    lookup_batch         1.177x  1.000x    98.9%   gsm8/1:1.62 gsm8/4:1.72 gsm8/16:1.47 gsm8/64:1.00 mmlu/1:1.14 mmlu/4:1.24 mmlu/16:1.10 mmlu/64:1.00 supe/1:1.11 supe/4:1.19 supe/16:1.08 supe/64:1.00 wiki/1:1.12 wiki/4:1.20 wiki/16:1.10 wiki/64:1.00
+    lookup_group         1.190x  1.000x   100.0%   gsm8/1:1.64 gsm8/4:1.72 gsm8/16:1.47 gsm8/64:1.18 mmlu/1:1.14 mmlu/4:1.24 mmlu/16:1.10 mmlu/64:1.00 supe/1:1.11 supe/4:1.19 supe/16:1.08 supe/64:1.00 wiki/1:1.12 wiki/4:1.20 wiki/16:1.10 wiki/64:1.00
+    adaptive_untuned     1.176x  1.000x    98.9%   gsm8/1:1.62 gsm8/4:1.72 gsm8/16:1.47 gsm8/64:1.00 mmlu/1:1.14 mmlu/4:1.24 mmlu/16:1.10 mmlu/64:1.00 supe/1:1.11 supe/4:1.19 supe/16:1.08 supe/64:1.00 wiki/1:1.12 wiki/4:1.20 wiki/16:1.09 wiki/64:1.00
+    adaptive             1.177x  1.000x    98.9%   gsm8/1:1.63 gsm8/4:1.72 gsm8/16:1.47 gsm8/64:1.00 mmlu/1:1.14 mmlu/4:1.24 mmlu/16:1.10 mmlu/64:1.00 supe/1:1.11 supe/4:1.19 supe/16:1.08 supe/64:1.00 wiki/1:1.12 wiki/4:1.20 wiki/16:1.10 wiki/64:1.00
+
+  lookup tables (best fixed k): per batch {1: 3, 4: 4, 16: 3, 64: 0}
+    wikitext : {1: 3, 4: 4, 16: 3, 64: 0}
+    gsm8k    : {1: 4, 4: 4, 16: 3, 64: 1}
+    mmlu_pro : {1: 3, 4: 4, 16: 3, 64: 0}
+    supergpqa: {1: 3, 4: 4, 16: 3, 64: 0}
+
+Part 3: predicted speedups for the live benchmark's prompts -> results/controller/sim_predictions.csv
+
+wrote results/controller/: controller_config.json, sim.csv, sim_predictions.csv, sim.log (76s)

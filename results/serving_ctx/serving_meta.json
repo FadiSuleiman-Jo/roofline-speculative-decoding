@@ -1,0 +1,172 @@
+{
+  "created": "2026-12-03 23:25:48",
+  "hardware": {
+    "python": "3.12.7",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "vram_gib": 12.0,
+    "cuda": "13.0",
+    "bf16": true,
+    "memory": {
+      "total_gib": 12.0,
+      "free_at_start_gib": 10.96,
+      "cap_gib": 10.46
+    }
+  },
+  "base_model": {
+    "repo": "Qwen/Qwen3-1.7B-Base",
+    "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+    "downloaded_at": "2026-11-22 22:05:25"
+  },
+  "args": {
+    "model_dir": "models/Qwen3-1.7B-Base",
+    "data_dir": "data",
+    "heads": "runs/night1/teacher_kl_ml/final.pt",
+    "config": "results/controller/controller_config.json",
+    "cost": [
+      "results/hpc/cost_table.csv",
+      "results/hpc_ctx256/cost_table.csv",
+      "results/hpc_ctx768/cost_table.csv"
+    ],
+    "out": "results/serving_ctx",
+    "regimes": "short=wikitext,gsm8k;long=mmlu_pro,supergpqa",
+    "concurrency": [
+      16,
+      64
+    ],
+    "policies": [
+      "fixed_0",
+      "adaptive",
+      "adaptive_ctx"
+    ],
+    "static_policies": [],
+    "repeats": 2,
+    "clients": 4,
+    "per_user": 3,
+    "min_requests": 12,
+    "live": 64,
+    "max_new": 128,
+    "max_slots": 64,
+    "prefill": "bucket",
+    "prefill_tokens": 4096,
+    "static_wait_ms": 20.0,
+    "elide_sync": "on",
+    "probe_off": 16,
+    "no_ramp": true,
+    "ramp_regime": "short",
+    "ramp_policies": [
+      "fixed_0",
+      "fixed_3",
+      "adaptive"
+    ],
+    "ramp_seconds": 100.0,
+    "ramp_users": [
+      2,
+      10,
+      36
+    ],
+    "run_timeout": 600.0,
+    "seed": 0,
+    "mem_cap_gib": null,
+    "mem_reserve_gib": 0.5,
+    "act_reserve_gib": 2.0
+  },
+  "config": {
+    "adaptive": {
+      "z": 1.0,
+      "margin": 0.0,
+      "probe_every": 0,
+      "decay": 1.0,
+      "prior_strength": 8.0,
+      "prior_alpha": [
+        0.4788,
+        0.3782,
+        0.3525,
+        0.3386
+      ]
+    },
+    "lookup_batch": {
+      "1": 3,
+      "4": 4,
+      "16": 3,
+      "64": 0
+    },
+    "lookup_group": {
+      "wikitext": {
+        "1": 3,
+        "4": 4,
+        "16": 3,
+        "64": 0
+      },
+      "gsm8k": {
+        "1": 4,
+        "4": 4,
+        "16": 3,
+        "64": 1
+      },
+      "mmlu_pro": {
+        "1": 3,
+        "4": 4,
+        "16": 3,
+        "64": 0
+      },
+      "supergpqa": {
+        "1": 3,
+        "4": 4,
+        "16": 3,
+        "64": 0
+      }
+    },
+    "plain_after_divergence_ms": {
+      "4": 36.330928802490234,
+      "16": 35.77408027648926,
+      "64": 44.622928619384766
+    },
+    "cost_table": "results/hpc/cost_table.csv",
+    "tuned_on": "prompts 64+",
+    "variant": "teacher_kl_ml",
+    "created": "2026-11-29 04:40:18"
+  },
+  "kv_bytes_per_token": 114688,
+  "regimes": {
+    "short": {
+      "groups": [
+        "wikitext",
+        "gsm8k"
+      ],
+      "prompts": 128,
+      "max_len": 471,
+      "slots": 64,
+      "pool_gib": 3.22,
+      "prompt_len_mean": 193.0,
+      "prompt_len_max": 333,
+      "answer_len_mean": 78.7
+    },
+    "long": {
+      "groups": [
+        "mmlu_pro",
+        "supergpqa"
+      ],
+      "prompts": 128,
+      "max_len": 1143,
+      "slots": 40,
+      "pool_gib": 4.88,
+      "prompt_len_mean": 475.3,
+      "prompt_len_max": 1005,
+      "answer_len_mean": 57.8
+    }
+  },
+  "engine": {
+    "elide_sync": true,
+    "probe_off": 16,
+    "version": "step 7",
+    "cost_tables": [
+      "results/hpc/cost_table.csv",
+      "results/hpc_ctx256/cost_table.csv",
+      "results/hpc_ctx768/cost_table.csv"
+    ]
+  },
+  "client_start_s": 4.46
+}

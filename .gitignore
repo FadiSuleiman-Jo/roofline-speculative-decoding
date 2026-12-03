@@ -1,0 +1,21 @@
+# large or regenerated inputs: the base model, tokenized data and training runs
+/models/
+/data/
+/runs/
+/vocab/
+*.pt
+!/results/eval_clean/acceptance_traces.pt
+*.bin
+
+# outputs of make_figures.sh (regenerated from results/)
+/figures/
+/tables/
+/build/
+
+# Python and editors
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.vscode/
+*.tmp

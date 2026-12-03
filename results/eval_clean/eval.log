@@ -1,0 +1,27 @@
+===== 2026-11-28 13:08:36  eval_heads.py  run=runs/night1 tag=final (step 1526)
+variants: raw_ce, self_ce, teacher_kl, teacher_kl_ml, teacher_kl_deep | 4 heads | head vocabulary 49,280 tokens
+eval sets: heldout (32 seqs), gen_wikitext (256 seqs), gen_gsm8k (256 seqs), gen_mmlu_pro (256 seqs), gen_supergpqa (256 seqs)
+eval @ step 1526 (25.00M tokens). Per group: heads 1..4 agreeing with the base model's greedy token, then greedy tokens per pass with all 4 heads
+variant           heldout                           gen_wikitext                      gen_gsm8k                         gen_mmlu_pro                      gen_supergpqa                   
+raw_ce            .28/.13/.09/.08  1.34             .32/.15/.10/.08  1.42             .66/.39/.26/.19  2.08             .34/.13/.08/.06  1.41             .32/.12/.07/.05  1.38           
+self_ce           .29/.15/.10/.08  1.37             .34/.17/.11/.09  1.45             .68/.41/.27/.19  2.14             .35/.13/.09/.06  1.42             .32/.13/.08/.06  1.40           
+teacher_kl        .28/.14/.09/.08  1.35             .32/.16/.10/.08  1.43             .68/.41/.27/.19  2.14             .34/.13/.08/.06  1.41             .32/.12/.07/.06  1.39           
+teacher_kl_ml     .32/.18/.12/.10  1.41             .37/.21/.14/.11  1.52             .70/.46/.34/.25  2.31             .39/.18/.11/.08  1.50             .37/.17/.10/.08  1.47           
+teacher_kl_deep   .31/.15/.11/.08  1.40             .35/.18/.12/.09  1.47             .70/.45/.31/.23  2.28             .38/.15/.09/.06  1.47             .35/.14/.08/.06  1.44           
+
+best single variant vs best mix of variants per head position (greedy tokens per pass):
+  heldout        k=4: single teacher_kl_ml 1.413 | mix teacher_kl_ml+teacher_kl_ml+teacher_kl_ml+teacher_kl_ml 1.413 | gain +0.000
+  gen_wikitext   k=4: single teacher_kl_ml 1.521 | mix teacher_kl_ml+teacher_kl_ml+teacher_kl_ml+teacher_kl_ml 1.521 | gain +0.000
+  gen_gsm8k      k=4: single teacher_kl_ml 2.309 | mix teacher_kl_ml+teacher_kl_ml+teacher_kl_ml+teacher_kl_ml 2.309 | gain +0.000
+  gen_mmlu_pro   k=4: single teacher_kl_ml 1.504 | mix teacher_kl_ml+teacher_kl_ml+teacher_kl_ml+teacher_kl_ml 1.504 | gain +0.000
+  gen_supergpqa  k=4: single teacher_kl_ml 1.468 | mix teacher_kl_ml+teacher_kl_ml+teacher_kl_ml+teacher_kl_ml 1.468 | gain +0.000
+
+tokens per pass with 4 heads: the run's last evaluation -> now
+  variant                        heldout          gen_wikitext             gen_gsm8k          gen_mmlu_pro         gen_supergpqa
+  raw_ce                    1.34 -> 1.34          1.52 -> 1.42          1.97 -> 2.08          1.41 -> 1.41          1.42 -> 1.38
+  self_ce                   1.37 -> 1.37          1.55 -> 1.45          2.01 -> 2.14          1.42 -> 1.42          1.43 -> 1.40
+  teacher_kl                1.35 -> 1.35          1.53 -> 1.43          2.00 -> 2.14          1.42 -> 1.41          1.42 -> 1.39
+  teacher_kl_ml             1.41 -> 1.41          1.64 -> 1.52          2.15 -> 2.31          1.50 -> 1.50          1.49 -> 1.47
+  teacher_kl_deep           1.40 -> 1.40          1.60 -> 1.47          2.12 -> 2.28          1.48 -> 1.47          1.48 -> 1.44
+
+evaluation took 165s

@@ -1,0 +1,106 @@
+===== 2026-11-28 19:20:25  hpc_bench.py  parts A B C D E F  heads=runs/night1/teacher_kl_ml/final.pt
+hardware: {'python': '3.12.7', 'torch': '2.14.1+cu130', 'transformers': '5.22.2', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3060', 'vram_gib': 12.0, 'cuda': '13.0', 'bf16': True, 'memory': {'total_gib': 12.0, 'free_at_start_gib': 10.96, 'cap_gib': 10.46}}
+
+Part A: GPU peaks
+  memory bandwidth (copy)       301.3 GB/s
+  bf16 matrix multiply          28.25 TFLOP/s
+  ridge point                    93.8 FLOP/byte  (below: bandwidth-bound)
+  one tiny op from Python         7.4 us   (dispatch + launch)
+  one GPU->CPU sync             112.9 us   (round trip)
+
+Part B: cost of one pass at a 512-token context (median of 20); forward = verify pass + output layer; full pass = measured inside generation (draft + verify + accept + bookkeeping + sync); TFLOP/s, GB/s and FLOP/byte are for the forward pass
+  batch  k tokens/pass forward ms  draft ms full pass ms  TFLOP/s    GB/s FLOP/byte break-even
+      1  0           1      31.74      0.00        30.31     0.11     110       1.0       1.00
+      1  1           2      36.39      0.77        38.23     0.20      96       2.0       1.26
+      1  2           3      39.85      0.81        39.00     0.27      88       3.0       1.29
+      1  3           4      39.17      0.84        38.01     0.36      89       4.1       1.25
+      1  4           5      38.40      0.86        38.33     0.46      91       5.1       1.26
+      4  0           4      32.59      0.00        33.76     0.44     113       3.9       1.00
+      4  1           8      37.97      0.80        39.16     0.75      97       7.7       1.16
+      4  2          12      38.02      0.82        40.37     1.12      97      11.6       1.20
+      4  3          16      37.94      0.84        39.64     1.50      97      15.5       1.17
+      4  4          20      38.86      0.88        39.57     1.83      95      19.3       1.17
+     16  0          16      32.81      0.00        31.04     1.74     134      13.0       1.00
+     16  1          32      38.04      0.81        39.49     2.99     116      25.9       1.27
+     16  2          48      38.59      0.85        39.71     4.43     114      38.8       1.28
+     16  3          64      38.30      0.88        39.64     5.95     115      51.6       1.28
+     16  4          80      40.53      0.92        41.70     7.03     109      64.4       1.34
+     64  0          64      43.53      0.00        43.89     5.23     166      31.5       1.00
+     64  1         128      56.27      0.87        57.80     8.10     129      62.7       1.32
+     64  2         192      74.73      1.22        76.57     9.14      98      93.6       1.74
+     64  3         256      77.58      2.19        80.76    11.74      95     124.2       1.84
+     64  4         320      97.07      2.25       100.21    11.73      76     154.6       2.28
+
+Part C: ablation of the system fixes at a 512-token context
+  ms per pass (forward + draft heads); speculative column = k=3
+                                                         b1 plain       b1 spec_k3        b16 plain b16 plain_padded      b16 spec_k3        b64 plain b64 plain_padded      b64 spec_k3
+    Hugging Face (DynamicCache + sdpa)                      33.97            39.45            37.52            54.05            56.74            84.43           153.32           187.58
+    + GQA fold (DynamicCache + sdpa_fold)                   35.38            39.37            37.47            37.83            41.66            84.42            89.05           123.38
+    preallocated cache only (SlotCache + sdpa)              33.47            40.31            33.01            40.89            46.75            43.64           105.45           143.45
+    + GQA fold + preallocated cache                         33.33            40.74            33.44            36.18            39.12            43.43            45.08            80.04
+    + fused heads (final system)                                -            39.19                -                -            38.93                -                -            80.25
+
+Part D: end-to-end, greedy, each prompt generates its clean answer (8..128 tokens); batch 1 = 8 prompts one at a time, batches per size {4: 2, 16: 2, 64: 1}
+  wikitext  batch  1: HF plain    29.2 tok/s -> ours plain    30.6 (1.05x) | speculative: k0 1.00x  k1 1.16x  k2 1.28x  k3 1.25x  k4 1.26x | prompt pass 2% of plain time
+  wikitext  batch  4: HF plain    64.2 tok/s -> ours plain    70.2 (1.09x) | speculative: k0 1.00x  k1 1.25x  k2 1.33x  k3 1.31x  k4 1.32x | prompt pass 2% of plain time
+  wikitext  batch 16: HF plain   219.5 tok/s -> ours plain   242.5 (1.10x) | speculative: k0 1.00x  k1 1.07x  k2 0.97x  k3 1.05x  k4 1.00x | prompt pass 7% of plain time
+  wikitext  batch 64: HF plain   449.0 tok/s -> ours plain   794.2 (1.77x) | speculative: k0 1.00x  k1 0.88x  k2 0.73x  k3 0.70x  k4 0.51x | prompt pass 22% of plain time
+  gsm8k     batch  1: HF plain    28.8 tok/s -> ours plain    30.9 (1.07x) | speculative: k0 1.00x  k1 1.36x  k2 1.55x  k3 1.64x  k4 1.69x | prompt pass 2% of plain time
+  gsm8k     batch  4: HF plain    66.6 tok/s -> ours plain    75.0 (1.13x) | speculative: k0 1.00x  k1 1.45x  k2 1.68x  k3 1.88x  k4 1.91x | prompt pass 5% of plain time
+  gsm8k     batch 16: HF plain   255.7 tok/s -> ours plain   292.4 (1.14x) | speculative: k0 1.00x  k1 1.26x  k2 1.38x  k3 1.40x  k4 1.38x | prompt pass 15% of plain time
+  gsm8k     batch 64: HF plain   345.3 tok/s -> ours plain   700.3 (2.03x) | speculative: k0 1.00x  k1 1.05x  k2 0.89x  k3 0.94x  k4 0.81x | prompt pass 40% of plain time
+  mmlu_pro  batch  1: HF plain    28.6 tok/s -> ours plain    31.4 (1.10x) | speculative: k0 1.00x  k1 1.06x  k2 1.09x  k3 1.10x  k4 1.08x | prompt pass 6% of plain time
+  mmlu_pro  batch  4: HF plain    59.5 tok/s -> ours plain    63.9 (1.07x) | speculative: k0 1.00x  k1 1.19x  k2 1.24x  k3 1.23x  k4 1.26x | prompt pass 12% of plain time
+  mmlu_pro  batch 16: HF plain   123.2 tok/s -> ours plain   177.1 (1.44x) | speculative: k0 1.00x  k1 1.10x  k2 1.10x  k3 1.08x  k4 1.08x | prompt pass 29% of plain time
+  mmlu_pro  batch 64: does not fit in GPU memory, neither with Hugging Face (recorded as OOM)
+  supergpqa batch  1: HF plain    28.8 tok/s -> ours plain    30.5 (1.06x) | speculative: k0 1.00x  k1 1.06x  k2 1.15x  k3 1.17x  k4 1.16x | prompt pass 5% of plain time
+  supergpqa batch  4: HF plain    68.0 tok/s -> ours plain    73.2 (1.08x) | speculative: k0 1.00x  k1 1.22x  k2 1.25x  k3 1.21x  k4 1.16x | prompt pass 15% of plain time
+  supergpqa batch 16: HF plain    98.2 tok/s -> ours plain   157.3 (1.60x) | speculative: k0 1.00x  k1 1.06x  k2 1.07x  k3 1.08x  k4 1.04x | prompt pass 30% of plain time
+  supergpqa batch 64: does not fit in GPU memory, neither with Hugging Face (recorded as OOM)
+
+  best k per group and batch size (end-to-end speedup over our plain decoding; parallel efficiency = speedup / (k+1)):
+    wikitext  batch  1: k=2 1.28x (generation only 1.28x), efficiency 43%, straggler factor 1.00
+    wikitext  batch  4: k=2 1.33x (generation only 1.34x), efficiency 44%, straggler factor 1.60
+    wikitext  batch 16: k=1 1.06x (generation only 1.07x), efficiency 53%, straggler factor 1.99
+    wikitext  batch 64: k=0 1.00x (generation only 1.00x), efficiency 100%, straggler factor 1.86
+    gsm8k     batch  1: k=4 1.69x (generation only 1.72x), efficiency 34%, straggler factor 1.00
+    gsm8k     batch  4: k=4 1.91x (generation only 2.00x), efficiency 38%, straggler factor 1.35
+    gsm8k     batch 16: k=3 1.40x (generation only 1.50x), efficiency 35%, straggler factor 1.52
+    gsm8k     batch 64: k=1 1.05x (generation only 1.08x), efficiency 52%, straggler factor 1.62
+    mmlu_pro  batch  1: k=3 1.10x (generation only 1.10x), efficiency 27%, straggler factor 1.00
+    mmlu_pro  batch  4: k=4 1.26x (generation only 1.31x), efficiency 25%, straggler factor 1.46
+    mmlu_pro  batch 16: k=1 1.10x (generation only 1.13x), efficiency 55%, straggler factor 1.97
+    supergpqa batch  1: k=3 1.17x (generation only 1.18x), efficiency 29%, straggler factor 1.00
+    supergpqa batch  4: k=2 1.25x (generation only 1.30x), efficiency 42%, straggler factor 1.35
+    supergpqa batch 16: k=3 1.08x (generation only 1.14x), efficiency 27%, straggler factor 2.30
+
+Part E: where the time of one pass goes (PyTorch profiler over a whole generation, ms per pass)
+    configuration              draft      verify      logits      accept bookkeeping        sync    wall GPU busy
+    gsm8k:1:3 cpu               0.66       68.23        0.10        0.48        0.39        1.62   40.34
+    gsm8k:1:3 gpu               0.81       14.85        1.91        0.04        0.02        0.01              44%
+    gsm8k:16:3 cpu              0.61       66.85        0.10        0.48        0.40        8.61   49.68
+    gsm8k:16:3 gpu              0.90       20.91        1.99        0.10        0.02        0.01              48%
+    wikitext:64:2 cpu           0.70       72.79        0.11        0.48        0.64       13.11   63.22
+    wikitext:64:2 gpu           1.22       49.71        5.78        0.22        0.02        0.01              90%
+  cpu = Python + launching (time on the CPU inside each part); gpu = kernel time those parts caused;
+  GPU busy well below 100% means the pass is limited by the CPU, not the GPU
+
+Part F: replay simulator vs live decoding (batch-1 prompts from Part D)
+  wikitext  k=1: replay error  +1.4% (mean |error|  2.5%) | average-tokens-per-pass estimate  -0.3%  (8 prompts)
+  wikitext  k=2: replay error  +3.7% (mean |error|  5.1%) | average-tokens-per-pass estimate  -0.9%  (8 prompts)
+  wikitext  k=3: replay error  +3.5% (mean |error|  5.7%) | average-tokens-per-pass estimate  -2.0%  (8 prompts)
+  wikitext  k=4: replay error  +3.2% (mean |error|  6.0%) | average-tokens-per-pass estimate  -2.0%  (8 prompts)
+  gsm8k     k=1: replay error  +1.4% (mean |error|  7.1%) | average-tokens-per-pass estimate  -1.6%  (8 prompts)
+  gsm8k     k=2: replay error  +0.9% (mean |error|  7.3%) | average-tokens-per-pass estimate  -6.7%  (8 prompts)
+  gsm8k     k=3: replay error  -1.0% (mean |error|  7.6%) | average-tokens-per-pass estimate  -8.2%  (8 prompts)
+  gsm8k     k=4: replay error  -0.7% (mean |error|  8.0%) | average-tokens-per-pass estimate  -7.3%  (8 prompts)
+  mmlu_pro  k=1: replay error  +1.5% (mean |error|  4.6%) | average-tokens-per-pass estimate  -4.1%  (8 prompts)
+  mmlu_pro  k=2: replay error  +1.5% (mean |error|  5.1%) | average-tokens-per-pass estimate  -8.5%  (8 prompts)
+  mmlu_pro  k=3: replay error  +1.2% (mean |error|  5.4%) | average-tokens-per-pass estimate  -9.2%  (8 prompts)
+  mmlu_pro  k=4: replay error  +1.2% (mean |error|  5.4%) | average-tokens-per-pass estimate  -9.1%  (8 prompts)
+  supergpqa k=1: replay error  +1.5% (mean |error|  2.1%) | average-tokens-per-pass estimate  +1.5%  (8 prompts)
+  supergpqa k=2: replay error  +0.6% (mean |error|  4.3%) | average-tokens-per-pass estimate  -0.9%  (8 prompts)
+  supergpqa k=3: replay error  -0.1% (mean |error|  4.4%) | average-tokens-per-pass estimate  -1.4%  (8 prompts)
+  supergpqa k=4: replay error  -0.1% (mean |error|  4.4%) | average-tokens-per-pass estimate  -1.7%  (8 prompts)
+
+wrote results/hpc/ (then: python plot_hpc.py)

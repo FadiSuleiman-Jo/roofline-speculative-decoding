@@ -1,0 +1,11 @@
+# Direct dependencies, at the versions the paper's results were measured with.
+# requirements.lock pins every installed package (pip freeze of the environment used for the paper).
+#
+# Install the CUDA 13.0 build of torch first:
+#   pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1
+transformers==5.22.2
+datasets==5.2.0
+huggingface_hub==2.4.0
+numpy
+matplotlib

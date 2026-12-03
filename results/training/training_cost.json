@@ -1,0 +1,26 @@
+{
+  "variants": [
+    "raw_ce",
+    "self_ce",
+    "teacher_kl",
+    "teacher_kl_ml",
+    "teacher_kl_deep"
+  ],
+  "steps": 1526,
+  "tokens": 25001984,
+  "train_hours": 5.249862086176872,
+  "tokens_per_s": 1322.9874689537594,
+  "peak_mem_gib": 9.379361629486084,
+  "hardware": {
+    "python": "3.12.7",
+    "torch": "2.14.1+cu130",
+    "device": "cuda",
+    "transformers": "5.22.2",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "vram_gib": 12.0,
+    "cuda": "13.0",
+    "bf16": true
+  },
+  "stopped": "finished",
+  "base_unchanged": true
+}

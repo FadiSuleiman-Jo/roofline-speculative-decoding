@@ -1,0 +1,41 @@
+===== 2026-12-03 23:25:40  serve_bench.py  heads=runs/night1/teacher_kl_ml/final.pt
+hardware: {'python': '3.12.7', 'torch': '2.14.1+cu130', 'transformers': '5.22.2', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3060', 'vram_gib': 12.0, 'cuda': '13.0', 'bf16': True, 'memory': {'total_gib': 12.0, 'free_at_start_gib': 10.96, 'cap_gib': 10.46}}
+4 client processes started in 4.5 s; regimes {'short': ['wikitext', 'gsm8k'], 'long': ['mmlu_pro', 'supergpqa']}; concurrency [16, 64]; continuous ['fixed_0', 'adaptive', 'adaptive_ctx']; static []; 2 repeats; prefill bucket (<= 4096 tokens per pass); plain steps without GPU sync: on; adaptive probes one head every 16 steps while the heads are off
+
+short: groups ['wikitext', 'gsm8k'], 128 prompts (mean 193, max 333 tokens), pool 64 rows x 471 columns = 3.22 GiB
+  short  C=16  continuous fixed_0       rep 0:    239.1 tok/s  latency p50   3.40 s p99   6.60 s  TTFT p50  0.113 s  active  10.8  k 0.00  work eff 1.0  attn eff 0.7226  GPU busy 100%  ok
+  short  C=16  continuous adaptive      rep 0:    350.9 tok/s  latency p50   2.46 s p99   4.75 s  TTFT p50  0.140 s  active  10.7  k 3.04  work eff 0.4365  attn eff 0.6809  GPU busy 100%  ok
+  short  C=16  continuous adaptive_ctx  rep 0:    347.9 tok/s  latency p50   2.48 s p99   4.82 s  TTFT p50  0.140 s  active  10.8  k 3.18  work eff 0.435  attn eff 0.6809  GPU busy 100%  ok
+  short  C=16  continuous adaptive_ctx  rep 1:    354.4 tok/s  latency p50   2.52 s p99   4.68 s  TTFT p50  0.155 s  active  10.9  k 3.17  work eff 0.4335  attn eff 0.6779  GPU busy 100%  ok
+  short  C=16  continuous adaptive      rep 1:    329.1 tok/s  latency p50   2.47 s p99   4.67 s  TTFT p50  0.135 s  active  10.0  k 3.03  work eff 0.4363  attn eff 0.6861  GPU busy 100%  ok
+  short  C=16  continuous fixed_0       rep 1:    244.2 tok/s  latency p50   3.28 s p99   6.40 s  TTFT p50  0.107 s  active  10.8  k 0.00  work eff 1.0  attn eff 0.7223  GPU busy 100%  ok
+  short  C=64  continuous fixed_0       rep 0:    628.9 tok/s  latency p50   5.43 s p99  10.83 s  TTFT p50  0.165 s  active  38.2  k 0.00  work eff 1.0  attn eff 0.5999  GPU busy 100%  ok
+  short  C=64  continuous adaptive      rep 0:    715.8 tok/s  latency p50   4.86 s p99  10.09 s  TTFT p50  0.208 s  active  38.2  k 1.72  work eff 0.6978  attn eff 0.5789  GPU busy 100%  ok
+  short  C=64  continuous adaptive_ctx  rep 0:    725.5 tok/s  latency p50   4.92 s p99   9.97 s  TTFT p50  0.188 s  active  40.1  k 1.52  work eff 0.762  attn eff 0.5932  GPU busy 100%  ok
+  short  C=64  continuous adaptive_ctx  rep 1:    720.0 tok/s  latency p50   4.85 s p99  10.04 s  TTFT p50  0.199 s  active  39.9  k 1.53  work eff 0.7662  attn eff 0.5918  GPU busy 100%  ok
+  short  C=64  continuous adaptive      rep 1:    725.0 tok/s  latency p50   4.81 s p99  10.23 s  TTFT p50  0.172 s  active  38.5  k 1.72  work eff 0.7129  attn eff 0.5804  GPU busy 100%  ok
+  short  C=64  continuous fixed_0       rep 1:    647.3 tok/s  latency p50   5.19 s p99  10.68 s  TTFT p50  0.153 s  active  38.0  k 0.00  work eff 1.0  attn eff 0.5985  GPU busy 100%  ok
+
+long: groups ['mmlu_pro', 'supergpqa'], 128 prompts (mean 475, max 1005 tokens), pool 40 rows x 1143 columns = 4.88 GiB
+  long   C=16  continuous fixed_0       rep 0:    195.2 tok/s  latency p50   3.25 s p99   8.16 s  TTFT p50  0.170 s  active  10.0  k 0.00  work eff 1.0  attn eff 0.6428  GPU busy 100%  ok
+  long   C=16  continuous adaptive      rep 0:    219.4 tok/s  latency p50   2.90 s p99   7.46 s  TTFT p50  0.199 s  active   9.5  k 3.21  work eff 0.3412  attn eff 0.6131  GPU busy 100%  ok
+  long   C=16  continuous adaptive_ctx  rep 0:    215.1 tok/s  latency p50   2.93 s p99   7.60 s  TTFT p50  0.220 s  active   9.3  k 3.43  work eff 0.3335  attn eff 0.6136  GPU busy 100%  ok
+  long   C=16  continuous adaptive_ctx  rep 1:    221.0 tok/s  latency p50   2.88 s p99   7.46 s  TTFT p50  0.172 s  active   9.5  k 3.44  work eff 0.3361  attn eff 0.6151  GPU busy 100%  ok
+  long   C=16  continuous adaptive      rep 1:    222.7 tok/s  latency p50   2.88 s p99   7.38 s  TTFT p50  0.212 s  active   9.4  k 3.18  work eff 0.3426  attn eff 0.6101  GPU busy 100%  ok
+  long   C=16  continuous fixed_0       rep 1:    195.1 tok/s  latency p50   3.29 s p99   8.15 s  TTFT p50  0.168 s  active  10.0  k 0.00  work eff 1.0  attn eff 0.6432  GPU busy 100%  ok
+  long   C=64  continuous fixed_0       rep 0:    330.2 tok/s  latency p50   8.19 s p99  17.91 s  TTFT p50  3.594 s  active  26.9  k 0.00  work eff 1.0  attn eff 0.5739  GPU busy 100%  ok
+  long   C=64  continuous adaptive      rep 0:    346.8 tok/s  latency p50   7.91 s p99  17.98 s  TTFT p50  3.517 s  active  28.2  k 1.57  work eff 0.6365  attn eff 0.5735  GPU busy 100%  ok
+  long   C=64  continuous adaptive_ctx  rep 0:    353.8 tok/s  latency p50   7.98 s p99  17.45 s  TTFT p50  3.457 s  active  29.4  k 1.72  work eff 0.6151  attn eff 0.5736  GPU busy 100%  ok
+  long   C=64  continuous adaptive_ctx  rep 1:    346.2 tok/s  latency p50   7.95 s p99  17.78 s  TTFT p50  3.526 s  active  28.1  k 1.81  work eff 0.6169  attn eff 0.5741  GPU busy 100%  ok
+  long   C=64  continuous adaptive      rep 1:    344.0 tok/s  latency p50   7.87 s p99  18.15 s  TTFT p50  3.483 s  active  28.0  k 1.51  work eff 0.6458  attn eff 0.5744  GPU busy 100%  ok
+  long   C=64  continuous fixed_0       rep 1:    328.8 tok/s  latency p50   8.17 s p99  18.27 s  TTFT p50  3.561 s  active  26.3  k 0.00  work eff 1.0  attn eff 0.5742  GPU busy 100%  ok
+
+mean over repeats; throughput relative to continuous batching with plain decoding (k=0) at the same users; latency p99 in seconds
+  short  users          cont k0    cont adaptivecont adaptive_ctx
+            16     1.00x   6.5s     1.41x   4.7s     1.45x   4.7s
+            64     1.00x  10.8s     1.13x  10.2s     1.13x  10.0s
+  long   users          cont k0    cont adaptivecont adaptive_ctx
+            16     1.00x   8.2s     1.13x   7.4s     1.12x   7.5s
+            64     1.00x  18.1s     1.05x  18.1s     1.06x  17.6s
+
+wrote results/serving_ctx/: runs.csv, requests.csv, steps.csv.gz, ramp_*.csv, serving_meta.json (then: python plot_hpc.py)

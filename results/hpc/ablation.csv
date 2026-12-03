@@ -1,0 +1,36 @@
+config,description,batch,case,k,pad_fraction,forward_ms,draft_ms,pass_ms
+hf_sdpa,Hugging Face (DynamicCache + sdpa),1,plain,0,0.0,33.972,0.0,33.972
+hf_fold,+ GQA fold (DynamicCache + sdpa_fold),1,plain,0,0.0,35.383,0.0,35.383
+slot_sdpa,preallocated cache only (SlotCache + sdpa),1,plain,0,0.0,33.469,0.0,33.469
+slot_fold,+ GQA fold + preallocated cache,1,plain,0,0.0,33.325,0.0,33.325
+hf_sdpa,Hugging Face (DynamicCache + sdpa),1,spec_k3,3,0.0,37.412,2.036,39.448
+hf_fold,+ GQA fold (DynamicCache + sdpa_fold),1,spec_k3,3,0.0,37.331,2.036,39.367
+slot_sdpa,preallocated cache only (SlotCache + sdpa),1,spec_k3,3,0.0,38.271,2.037,40.308
+slot_fold,+ GQA fold + preallocated cache,1,spec_k3,3,0.0,38.71,2.035,40.745
+slot_fold_fused,+ fused heads (final system),1,spec_k3,3,0.0,38.351,0.836,39.186
+hf_sdpa,Hugging Face (DynamicCache + sdpa),16,plain,0,0.0,37.521,0.0,37.521
+hf_fold,+ GQA fold (DynamicCache + sdpa_fold),16,plain,0,0.0,37.472,0.0,37.472
+slot_sdpa,preallocated cache only (SlotCache + sdpa),16,plain,0,0.0,33.014,0.0,33.014
+slot_fold,+ GQA fold + preallocated cache,16,plain,0,0.0,33.438,0.0,33.438
+hf_sdpa,Hugging Face (DynamicCache + sdpa),16,plain_padded,0,0.25,54.047,0.0,54.047
+hf_fold,+ GQA fold (DynamicCache + sdpa_fold),16,plain_padded,0,0.25,37.825,0.0,37.825
+slot_sdpa,preallocated cache only (SlotCache + sdpa),16,plain_padded,0,0.25,40.886,0.0,40.886
+slot_fold,+ GQA fold + preallocated cache,16,plain_padded,0,0.25,36.184,0.0,36.184
+hf_sdpa,Hugging Face (DynamicCache + sdpa),16,spec_k3,3,0.0,54.531,2.21,56.74
+hf_fold,+ GQA fold (DynamicCache + sdpa_fold),16,spec_k3,3,0.0,39.451,2.209,41.66
+slot_sdpa,preallocated cache only (SlotCache + sdpa),16,spec_k3,3,0.0,44.541,2.21,46.752
+slot_fold,+ GQA fold + preallocated cache,16,spec_k3,3,0.0,36.906,2.211,39.117
+slot_fold_fused,+ fused heads (final system),16,spec_k3,3,0.0,38.05,0.882,38.932
+hf_sdpa,Hugging Face (DynamicCache + sdpa),64,plain,0,0.0,84.433,0.0,84.433
+hf_fold,+ GQA fold (DynamicCache + sdpa_fold),64,plain,0,0.0,84.421,0.0,84.421
+slot_sdpa,preallocated cache only (SlotCache + sdpa),64,plain,0,0.0,43.639,0.0,43.639
+slot_fold,+ GQA fold + preallocated cache,64,plain,0,0.0,43.431,0.0,43.431
+hf_sdpa,Hugging Face (DynamicCache + sdpa),64,plain_padded,0,0.25,153.322,0.0,153.322
+hf_fold,+ GQA fold (DynamicCache + sdpa_fold),64,plain_padded,0,0.25,89.048,0.0,89.048
+slot_sdpa,preallocated cache only (SlotCache + sdpa),64,plain_padded,0,0.25,105.452,0.0,105.452
+slot_fold,+ GQA fold + preallocated cache,64,plain_padded,0,0.25,45.078,0.0,45.078
+hf_sdpa,Hugging Face (DynamicCache + sdpa),64,spec_k3,3,0.0,185.108,2.47,187.578
+hf_fold,+ GQA fold (DynamicCache + sdpa_fold),64,spec_k3,3,0.0,120.91,2.47,123.38
+slot_sdpa,preallocated cache only (SlotCache + sdpa),64,spec_k3,3,0.0,140.984,2.47,143.454
+slot_fold,+ GQA fold + preallocated cache,64,spec_k3,3,0.0,77.567,2.472,80.039
+slot_fold_fused,+ fused heads (final system),64,spec_k3,3,0.0,78.066,2.189,80.254

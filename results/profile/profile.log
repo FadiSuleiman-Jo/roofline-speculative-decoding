@@ -1,0 +1,67 @@
+===== 2026-11-28 14:55:47  profile_attention.py
+hardware: {'python': '3.12.7', 'torch': '2.14.1+cu130', 'transformers': '5.22.2', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3060', 'vram_gib': 12.0, 'cuda': '13.0', 'bf16': True, 'memory': {'total_gib': 12.0, 'free_at_start_gib': 10.96, 'cap_gib': 10.46}}
+
+Part A: sdpa_fold gives the same results as Hugging Face's sdpa (padded batches)
+  float32 : greedy tokens identical 128/128 | 1/2/5-token passes: same argmax 32/32, max logit difference 0.00e+00 (logits up to 34)
+  bfloat16: greedy tokens identical 128/128 | 1/2/5-token passes: same argmax 32/32, max logit difference 0.00e+00 (logits up to 34)
+  -> PASSED: float32 logits agree and greedy tokens identical
+
+Part B: one pass over k+1 new tokens on a 512-token KV cache (bfloat16, median of 20 passes, median of 2 rounds)
+  draft-head time added to the break-even: from results/verify_cost.csv
+  nomask* = no mask at all: WRONG results, timing only, the cost floor
+
+  batch 1, no padding
+                   plain      k=1      k=2      k=4   | break-even    k=1    k=2    k=4
+    sdpa           32.65    35.74    35.42    35.16   |              1.11   1.12   1.16
+    sdpa_fold      32.82    35.79    36.08    36.27   |              1.11   1.14   1.18
+    nomask*        32.35    32.36    32.43    32.42   |              1.02   1.04   1.08
+
+  batch 16, no padding
+                   plain      k=1      k=2      k=4   | break-even    k=1    k=2    k=4
+    sdpa           38.49    57.11    58.38    64.29   |              1.50   1.55   1.74
+    sdpa_fold      38.28    40.98    41.22    48.51   |              1.09   1.11   1.34
+    nomask*        38.27    45.49    45.70    52.11   |              1.21   1.23   1.43
+
+  batch 16, padded (25% of the cache is padding)
+                   plain      k=1      k=2      k=4   | break-even    k=1    k=2    k=4
+    sdpa           55.96    57.40    58.69    64.70   |              1.04   1.07   1.21
+    sdpa_fold      44.37    45.14    45.65    49.75   |              1.03   1.06   1.18
+    nomask*        41.29    45.73    46.06    52.73   |              1.12   1.15   1.34
+
+  batch 64, no padding
+                   plain      k=1      k=2      k=4   | break-even    k=1    k=2    k=4
+    sdpa           92.87   168.92   189.08   210.30   |              1.83   2.05   2.30
+    sdpa_fold      92.27   103.58   123.04   146.68   |              1.13   1.35   1.62
+    nomask*        92.29   123.50   142.33   166.90   |              1.35   1.56   1.84
+
+  batch 64, padded (25% of the cache is padding)
+                   plain      k=1      k=2      k=4   | break-even    k=1    k=2    k=4
+    sdpa          158.33   168.38   189.14   209.92   |              1.07   1.20   1.35
+    sdpa_fold      93.15   105.51   124.50   148.87   |              1.14   1.35   1.63
+    nomask*        92.66   123.54   142.15   167.28   |              1.34   1.55   1.84
+
+Part C: where the GPU time of one pass goes (PyTorch profiler, ms per pass)
+    configuration         impl        attention  KV copy   mask KV append    rest GPU total    wall GPU busy
+    b16 none k=0          sdpa             6.26     0.00   0.01     11.18   15.86     33.31   38.49      87%
+    b16 none k=0          sdpa_fold        5.91     0.00   0.01     10.72   16.15     32.79   38.28      86%
+    b16 none k=1          sdpa            12.38    11.94   0.03     11.52   17.70     53.57   57.11      94%
+    b16 none k=1          sdpa_fold        8.10     0.00   0.03     12.62   20.18     40.93   40.98     100%
+    b16 padded k=0        sdpa            11.80    11.15   0.03     10.51   16.09     49.59   55.96      89%
+    b16 padded k=0        sdpa_fold        6.53     0.00   0.04     10.99   17.04     34.60   44.37      78%
+    b16 padded k=1        sdpa            13.00    12.31   0.03     11.03   17.88     54.24   57.40      95%
+    b16 padded k=1        sdpa_fold        7.12     0.00   0.03     11.47   18.30     36.91   45.14      82%
+    b64 none k=4          sdpa            43.81    45.59   0.03     46.70   68.86    204.99  210.30      97%
+    b64 none k=4          sdpa_fold       23.91     0.00   0.03     45.72   69.79    139.44  146.68      95%
+    b64 padded k=4        sdpa            43.99    44.89   0.03     45.94   70.05    204.89  209.92      98%
+    b64 padded k=4        sdpa_fold       24.57     0.00   0.03     45.87   68.71    139.17  148.87      93%
+  'GPU busy' = GPU kernel time / wall time of the pass: well below 100% means the step waits on Python
+  launching kernels (CPU-bound), so extra tokens in the same pass cost little
+
+Summary: sdpa_fold vs sdpa
+  batch   1 none   : plain 32.7->32.8 ms (+1%) | k=1 35.7->35.8 ms (+0%) | k=2 35.4->36.1 ms (+2%) | k=4 35.2->36.3 ms (+3%)
+  batch  16 none   : plain 38.5->38.3 ms (-1%) | k=1 57.1->41.0 ms (-28%) | k=2 58.4->41.2 ms (-29%) | k=4 64.3->48.5 ms (-25%)
+  batch  16 padded : plain 56.0->44.4 ms (-21%) | k=1 57.4->45.1 ms (-21%) | k=2 58.7->45.6 ms (-22%) | k=4 64.7->49.8 ms (-23%)
+  batch  64 none   : plain 92.9->92.3 ms (-1%) | k=1 168.9->103.6 ms (-39%) | k=2 189.1->123.0 ms (-35%) | k=4 210.3->146.7 ms (-30%)
+  batch  64 padded : plain 158.3->93.1 ms (-41%) | k=1 168.4->105.5 ms (-37%) | k=2 189.1->124.5 ms (-34%) | k=4 209.9->148.9 ms (-29%)
+
+wrote results/profile/: profile.log, timing.csv, breakdown.csv, top_ops.txt, profile_meta.json, traces/*.json (open in https://ui.perfetto.dev)

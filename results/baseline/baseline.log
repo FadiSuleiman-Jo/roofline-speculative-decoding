@@ -1,0 +1,85 @@
+
+===== 2026-11-28 01:39:44  bench_baseline.py
+hardware: {'python': '3.12.7', 'torch': '2.14.1+cu130', 'transformers': '5.22.2', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3060', 'vram_gib': 12.0, 'cuda': '13.0', 'bf16': True}
+
+KV cache: 112.0 KiB per token (bfloat16)
+
+Part B: autoregressive baseline (bfloat16, greedy, 128 new tokens, 3 repeats)
+  wikitext  batch   1: prompt   128 tok | TTFT     36.9 ms | step  34.75 ms (p95  38.71) |     28.2 tok/s | peak 3.24 GiB
+  wikitext  batch   4: prompt   126 tok | TTFT     94.7 ms | step  38.09 ms (p95  39.80) |    104.3 tok/s | peak 3.33 GiB
+  wikitext  batch  16: prompt   124 tok | TTFT    338.2 ms | step  38.53 ms (p95  39.91) |    414.6 tok/s | peak 3.68 GiB
+  wikitext  batch  64: prompt   121 tok | TTFT   1283.8 ms | step  65.77 ms (p95  77.75) |    955.4 tok/s | peak 5.09 GiB
+  gsm8k     batch   1: prompt   269 tok | TTFT     63.3 ms | step  34.57 ms (p95  36.97) |     28.7 tok/s | peak 3.26 GiB
+  gsm8k     batch   4: prompt   250 tok | TTFT    191.0 ms | step  37.72 ms (p95  38.89) |    105.7 tok/s | peak 3.40 GiB
+  gsm8k     batch  16: prompt   269 tok | TTFT    769.6 ms | step  40.28 ms (p95  43.67) |    390.0 tok/s | peak 4.03 GiB
+  gsm8k     batch  64: prompt   265 tok | TTFT   3301.9 ms | step 106.00 ms (p95 269.28) |    487.1 tok/s | peak 6.58 GiB
+  mmlu_pro  batch   1: prompt   408 tok | TTFT     83.1 ms | step  34.15 ms (p95  38.58) |     28.6 tok/s | peak 3.29 GiB
+  mmlu_pro  batch   4: prompt   456 tok | TTFT    568.3 ms | step  37.92 ms (p95  41.32) |    104.3 tok/s | peak 3.54 GiB
+  mmlu_pro  batch  16: prompt   453 tok | TTFT   3140.9 ms | step  57.02 ms (p95  99.28) |    158.3 tok/s | peak 4.68 GiB
+  mmlu_pro  batch  64: prompt   453 tok | TTFT 267732.2 ms | step 9511.93 ms (p95 10583.19) |      6.7 tok/s | peak 11.56 GiB
+  supergpqa batch   1: prompt   438 tok | TTFT     75.9 ms | step  32.25 ms (p95  32.99) |     30.9 tok/s | peak 3.29 GiB
+  supergpqa batch   4: prompt   480 tok | TTFT    387.8 ms | step  35.84 ms (p95  36.84) |    111.4 tok/s | peak 3.59 GiB
+  supergpqa batch  16: prompt   522 tok | TTFT   1948.6 ms | step  62.20 ms (p95  64.93) |    256.3 tok/s | peak 5.17 GiB
+  supergpqa batch  64: prompt   498 tok | TTFT 495920.5 ms | step 12761.58 ms (p95 13513.54) |      5.0 tok/s | peak 13.37 GiB
+
+Part C: verification cost at a 512-token context (bfloat16, median of 20)
+  draft heads: 4 x one residual block, output over 49,280 head-vocabulary tokens
+  time of one pass checking k drafted tokens, ms (verify + draft heads):
+   batch             k=0             k=1             k=2             k=3             k=4
+       1   32.13 + 0.00    35.54 + 0.67    35.66 + 1.30    35.34 + 1.94    35.32 + 2.58 
+       4   32.19 + 0.00    35.74 + 0.68    35.78 + 1.36    35.78 + 2.02    36.13 + 2.70 
+      16   41.20 + 0.00    53.13 + 0.70    54.22 + 1.39    54.29 + 2.08    59.59 + 2.79 
+      64  453.73 + 0.00   629.05 + 0.79  4857.27 + 1.57  2830.20 + 2.36  4949.93 + 3.13 
+  break-even tokens per pass (a k-token draft must average more than this to be faster):
+   batch             k=1             k=2             k=3             k=4
+       1       1.13 of 2       1.15 of 3       1.16 of 4       1.18 of 5
+       4       1.13 of 2       1.15 of 3       1.17 of 4       1.21 of 5
+      16       1.31 of 2       1.35 of 3       1.37 of 4       1.51 of 5
+      64       1.39 of 2      10.71 of 3       6.24 of 4      10.92 of 5
+
+wrote results/baseline_ar.csv, results/verify_cost.csv, baseline_meta.json
+
+===== 2026-11-28 13:11:45  bench_baseline.py
+hardware: {'python': '3.12.7', 'torch': '2.14.1+cu130', 'transformers': '5.22.2', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3060', 'vram_gib': 12.0, 'cuda': '13.0', 'bf16': True}
+GPU memory: 12.00 GiB, 10.96 GiB free at start; PyTorch capped at 10.46 GiB
+
+KV cache: 112.0 KiB per token (bfloat16)
+
+Part B: autoregressive baseline (bfloat16, greedy, 128 new tokens, 3 repeats)
+  wikitext  batch   1: prompt   128 tok (padded  128) | TTFT     35.1 ms | step  34.48 ms (p95  36.11) |     28.9 tok/s | peak 3.24 GiB
+  wikitext  batch   4: prompt   126 tok (padded  128) | TTFT     95.5 ms | step  38.58 ms (p95  40.34) |    102.7 tok/s | peak 3.33 GiB
+  wikitext  batch  16: prompt   124 tok (padded  128) | TTFT    339.3 ms | step  39.27 ms (p95  45.40) |    398.8 tok/s | peak 3.68 GiB
+  wikitext  batch  64: prompt   121 tok (padded  128) | TTFT   1304.6 ms | step  70.30 ms (p95  79.28) |    916.1 tok/s | peak 5.09 GiB
+  gsm8k     batch   1: prompt   269 tok (padded  269) | TTFT     68.6 ms | step  34.41 ms (p95  36.15) |     28.8 tok/s | peak 3.26 GiB
+  gsm8k     batch   4: prompt   250 tok (padded  269) | TTFT    206.9 ms | step  37.94 ms (p95  39.28) |    105.0 tok/s | peak 3.40 GiB
+  gsm8k     batch  16: prompt   269 tok (padded  316) | TTFT    844.1 ms | step  44.33 ms (p95  47.81) |    360.0 tok/s | peak 4.03 GiB
+  gsm8k     batch  64: prompt   265 tok (padded  333) | TTFT   3453.2 ms | step 115.74 ms (p95 122.79) |    570.7 tok/s | peak 6.58 GiB
+  mmlu_pro  batch   1: prompt   408 tok (padded  408) | TTFT     84.8 ms | step  33.49 ms (p95  34.68) |     29.8 tok/s | peak 3.30 GiB
+  mmlu_pro  batch   4: prompt   456 tok (padded  527) | TTFT    340.1 ms | step  36.62 ms (p95  37.69) |    109.1 tok/s | peak 3.54 GiB
+  mmlu_pro  batch  16: prompt   453 tok (padded  581) | TTFT   1430.6 ms | step  54.09 ms (p95  58.14) |    297.8 tok/s | peak 4.68 GiB
+  mmlu_pro  batch  64: does not fit in GPU memory (cap 10.46 GiB): prompts padded to 827 tokens, KV cache alone 6.53 GiB -> recorded as OOM
+  supergpqa batch   1: prompt   438 tok (padded  438) | TTFT     76.3 ms | step  33.70 ms (p95  35.33) |     29.5 tok/s | peak 3.30 GiB
+  supergpqa batch   4: prompt   480 tok (padded  590) | TTFT    389.2 ms | step  36.84 ms (p95  37.91) |    108.3 tok/s | peak 3.59 GiB
+  supergpqa batch  16: prompt   522 tok (padded  775) | TTFT   1956.9 ms | step  62.43 ms (p95  65.23) |    255.8 tok/s | peak 5.17 GiB
+  supergpqa batch  64: does not fit in GPU memory (cap 10.46 GiB): prompts padded to 1005 tokens, KV cache alone 7.75 GiB -> recorded as OOM
+
+Part C: verification cost at a 512-token context (bfloat16, median of 20 passes, whole table measured 3 times)
+  draft heads: 4 x one residual block, output over 49,280 head-vocabulary tokens
+  round 1/3 done
+  round 2/3 done
+  round 3/3 done
+  time of one pass checking k drafted tokens, ms (verify + draft heads), median round:
+   batch             k=0             k=1             k=2             k=3             k=4
+       1   33.63 + 0.00    36.98 + 0.67    36.90 + 1.30    37.00 + 1.94    36.90 + 2.58 
+       4   33.04 + 0.00    36.71 + 0.69    36.57 + 1.35    36.36 + 2.02    36.56 + 2.69 
+      16   36.06 + 0.00    53.33 + 0.70    54.14 + 1.40    54.56 + 2.09    60.05 + 2.79 
+      64   84.48 + 0.00   155.18 + 0.79   174.46 + 1.57   176.84 + 2.35   194.18 + 3.13 
+  break-even tokens per pass (a k-token draft must average more than this to be faster),
+  median round [lowest - highest round]:
+   batch                   k=1                   k=2                   k=3                   k=4
+       1    1.12 [1.11-1.13] of 2    1.13 [1.13-1.15] of 3    1.16 [1.16-1.16] of 4    1.17 [1.17-1.18] of 5
+       4    1.13 [1.13-1.13] of 2    1.15 [1.14-1.16] of 3    1.16 [1.15-1.17] of 4    1.19 [1.17-1.19] of 5
+      16    1.50 [1.50-1.50] of 2    1.54 [1.54-1.54] of 3    1.57 [1.57-1.57] of 4    1.74 [1.74-1.75] of 5
+      64    1.85 [1.83-1.86] of 2    2.08 [2.06-2.14] of 3    2.12 [2.11-2.13] of 4    2.34 [2.31-2.35] of 5
+
+wrote results/baseline_ar.csv, results/verify_cost.csv (+ _rounds.csv), baseline_meta.json

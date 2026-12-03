@@ -1,0 +1,137 @@
+{
+  "args": {
+    "model_dir": "models/Qwen3-1.7B-Base",
+    "data_dir": "data",
+    "head_vocab": "vocab/head_vocab.pt",
+    "variants": [
+      "raw_ce",
+      "self_ce",
+      "teacher_kl",
+      "teacher_kl_ml",
+      "teacher_kl_deep"
+    ],
+    "num_heads": 4,
+    "seq_len": 1024,
+    "micro_bs": 4,
+    "grad_accum": 4,
+    "lr": 0.001,
+    "min_lr_ratio": 0.1,
+    "warmup_steps": 50,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "head_decay": 0.8,
+    "max_tokens": "25M",
+    "max_steps": 0,
+    "time_budget_hours": 8.5,
+    "stop_at_step": 0,
+    "chunk": 1024,
+    "logit_chunk": 1024,
+    "log_every": 10,
+    "eval_every": 200,
+    "save_every": 100,
+    "eval_heldout_blocks": 32,
+    "eval_gen_prompts": 128,
+    "eval_bs": 8,
+    "skip_eval0": false,
+    "out": "runs/night1",
+    "resume": false,
+    "seed": 0,
+    "smoke": false
+  },
+  "hardware": {
+    "python": "3.12.7",
+    "torch": "2.14.1+cu130",
+    "device": "cuda",
+    "transformers": "5.22.2",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "vram_gib": 12.0,
+    "cuda": "13.0",
+    "bf16": true
+  },
+  "base_model": {
+    "repo": "Qwen/Qwen3-1.7B-Base",
+    "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+    "downloaded_at": "2026-11-22 22:05:25"
+  },
+  "extra_layers": [
+    8,
+    17
+  ],
+  "head_vocab_size": 49280,
+  "data": {
+    "created": "2026-11-22 22:06:39",
+    "tokenizer": {
+      "repo": "Qwen/Qwen3-1.7B-Base",
+      "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+      "downloaded_at": "2026-11-22 22:05:25"
+    },
+    "eos_id": 151643,
+    "dtype": "uint32",
+    "train_tokens": 25888621,
+    "val_tokens": 1000929,
+    "sources": {
+      "fineweb_edu": {
+        "repo": "HuggingFaceFW/fineweb-edu",
+        "config": "sample-10BT",
+        "split": "train",
+        "tokens": 20000128,
+        "docs": 19249,
+        "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
+      },
+      "fineweb_edu_val": {
+        "tokens": 1000929,
+        "docs": 1005,
+        "rule": "every 20th document"
+      },
+      "wikitext103": {
+        "repo": "Salesforce/wikitext",
+        "config": "wikitext-103-raw-v1",
+        "split": "train",
+        "tokens": 3107105,
+        "docs": 768,
+        "revision": "b08601e04326c79dfdd32d625aee71d232d685c3"
+      },
+      "gsm8k": {
+        "repo": "openai/gsm8k",
+        "config": "main",
+        "split": "train",
+        "tokens": 2781388,
+        "docs": 7473,
+        "epochs": 2,
+        "revision": "740312add88f781978c0658806c59bc2815b9866"
+      }
+    }
+  },
+  "variants": {
+    "raw_ce": {
+      "loss": "ce_data",
+      "multi_layer": false,
+      "head_layers": 1,
+      "about": "Medusa-1: cross-entropy on the real text token at t+1+k"
+    },
+    "self_ce": {
+      "loss": "ce_greedy",
+      "multi_layer": false,
+      "head_layers": 1,
+      "about": "hard self-distillation: cross-entropy on the base model's own greedy token"
+    },
+    "teacher_kl": {
+      "loss": "kl",
+      "multi_layer": false,
+      "head_layers": 1,
+      "about": "soft distillation: match the base model's full next-token distribution (KL)"
+    },
+    "teacher_kl_ml": {
+      "loss": "kl",
+      "multi_layer": true,
+      "head_layers": 1,
+      "about": "teacher_kl + input fused from layers at 1/3, 2/3 depth and the last layer (EAGLE-3 style)"
+    },
+    "teacher_kl_deep": {
+      "loss": "kl",
+      "multi_layer": false,
+      "head_layers": 2,
+      "about": "teacher_kl with two residual blocks per head"
+    }
+  }
+}

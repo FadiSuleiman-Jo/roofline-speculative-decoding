@@ -1,0 +1,80 @@
+===== 2026-11-29 18:00:23  bench_controller.py  heads=runs/night1/teacher_kl_ml/final.pt
+hardware: {'python': '3.12.7', 'torch': '2.14.1+cu130', 'transformers': '5.22.2', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3060', 'vram_gib': 12.0, 'cuda': '13.0', 'bf16': True, 'memory': {'total_gib': 12.0, 'free_at_start_gib': 10.96, 'cap_gib': 10.46}}
+controller settings: {'z': 1.0, 'margin': 0.0, 'probe_every': 0, 'decay': 1.0, 'prior_strength': 8.0, 'prior_alpha': [0.4788, 0.3782, 0.3525, 0.3386]} (tuned on prompts 64+)
+
+methods: fixed_0, fixed_1, fixed_2, fixed_3, fixed_4, accept_only, lookup_batch, lookup_group, adaptive; each prompt generates its clean answer (8..128 tokens), greedy, bfloat16; batch 1 = 16 prompts, batches per size {4: 4, 16: 2, 64: 1}
+  wikitext  batch  1 (16 runs): k0 1.00  k1 1.13  k2 1.19  k3 1.20  k4 1.20  accept_only 1.19  lookup_batch 1.19  lookup_group 1.20  adaptive 1.19 | adaptive 1.19x [1.12-1.26] = 99% of oracle (fixed_4); generation only 1.19x, simulator predicted 1.12x | GPU 58->57 C, 2055->2055 MHz
+  wikitext  batch  4 (4 runs): k0 1.00  k1 1.14  k2 1.19  k3 1.21  k4 1.23  accept_only 1.17  lookup_batch 1.23  lookup_group 1.23  adaptive 1.23 | adaptive 1.23x [1.16-1.30] = 100% of oracle (fixed_4); generation only 1.24x, simulator predicted 1.22x | GPU 57->58 C, 2055->2055 MHz
+  wikitext  batch 16 (4 runs): k0 1.00  k1 1.05  k2 1.00  k3 1.07  k4 1.02  accept_only 1.01  lookup_batch 1.07  lookup_group 1.07  adaptive 1.07 | adaptive 1.07x [1.06-1.08] = 100% of oracle (fixed_3); generation only 1.08x, simulator predicted 0.96x | GPU 58->62 C, 2055->2047 MHz
+  wikitext  batch 64 (4 runs): k0 1.00  k1 0.82  k2 0.69  k3 0.66  k4 0.49  accept_only 0.69  lookup_batch 1.00  lookup_group 1.00  adaptive 1.00 | adaptive 1.00x [1.00-1.00] = 100% of oracle (fixed_0); generation only 1.00x, simulator predicted 1.00x | GPU 62->68 C, 2047->2032 MHz
+  gsm8k     batch  1 (16 runs): k0 1.00  k1 1.38  k2 1.59  k3 1.69  k4 1.73  accept_only 1.66  lookup_batch 1.69  lookup_group 1.74  adaptive 1.70 | adaptive 1.70x [1.59-1.82] = 98% of oracle (fixed_4); generation only 1.72x, simulator predicted 1.66x | GPU 68->58 C, 2032->2055 MHz
+  gsm8k     batch  4 (4 runs): k0 1.00  k1 1.40  k2 1.63  k3 1.75  k4 1.78  accept_only 1.66  lookup_batch 1.78  lookup_group 1.79  adaptive 1.78 | adaptive 1.78x [1.55-2.13] = 100% of oracle (fixed_4); generation only 1.86x, simulator predicted 1.82x | GPU 58->61 C, 2055->2047 MHz
+  gsm8k     batch 16 (4 runs): k0 1.00  k1 1.26  k2 1.39  k3 1.44  k4 1.38  accept_only 1.44  lookup_batch 1.45  lookup_group 1.44  adaptive 1.44 | adaptive 1.44x [1.42-1.46] = 100% of oracle (fixed_3); generation only 1.56x, simulator predicted 1.45x | GPU 61->64 C, 2047->2047 MHz
+  gsm8k     batch 64 (4 runs): k0 1.00  k1 1.06  k2 0.93  k3 0.93  k4 0.81  accept_only 0.93  lookup_batch 1.00  lookup_group 1.06  adaptive 1.00 | adaptive 1.00x [1.00-1.00] = 95% of oracle (fixed_1); generation only 1.00x, simulator predicted 1.00x | GPU 64->67 C, 2047->2032 MHz
+  mmlu_pro  batch  1 (16 runs): k0 1.00  k1 1.08  k2 1.11  k3 1.10  k4 1.10  accept_only 1.11  lookup_batch 1.10  lookup_group 1.10  adaptive 1.10 | adaptive 1.10x [1.05-1.14] = 99% of oracle (fixed_2); generation only 1.11x, simulator predicted 1.09x | GPU 67->56 C, 2032->2055 MHz
+  mmlu_pro  batch  4 (4 runs): k0 1.00  k1 1.12  k2 1.17  k3 1.17  k4 1.21  accept_only 1.17  lookup_batch 1.21  lookup_group 1.21  adaptive 1.21 | adaptive 1.21x [1.09-1.33] = 100% of oracle (fixed_4); generation only 1.25x, simulator predicted 1.21x | GPU 56->60 C, 2055->2047 MHz
+  mmlu_pro  batch 16 (4 runs): k0 1.00  k1 1.05  k2 1.06  k3 1.07  k4 1.03  accept_only 1.06  lookup_batch 1.07  lookup_group 1.07  adaptive 1.07 | adaptive 1.07x [1.03-1.11] = 100% of oracle (fixed_3); generation only 1.10x, simulator predicted 1.01x | GPU 60->63 C, 2047->2047 MHz
+  mmlu_pro  batch 64: does not fit in GPU memory (recorded as OOM)
+  supergpqa batch  1 (16 runs): k0 1.00  k1 1.10  k2 1.13  k3 1.13  k4 1.13  accept_only 1.13  lookup_batch 1.12  lookup_group 1.13  adaptive 1.13 | adaptive 1.13x [1.09-1.16] = 99% of oracle (fixed_2); generation only 1.13x, simulator predicted 1.09x | GPU 60->59 C, 2047->2055 MHz
+  supergpqa batch  4 (4 runs): k0 1.00  k1 1.18  k2 1.23  k3 1.18  k4 1.22  accept_only 1.23  lookup_batch 1.22  lookup_group 1.22  adaptive 1.22 | adaptive 1.22x [1.18-1.26] = 99% of oracle (fixed_2); generation only 1.26x, simulator predicted 1.16x | GPU 59->63 C, 2055->2047 MHz
+  supergpqa batch 16 (4 runs): k0 1.00  k1 1.05  k2 1.08  k3 1.08  k4 1.04  accept_only 1.06  lookup_batch 1.07  lookup_group 1.08  adaptive 1.08 | adaptive 1.08x [1.06-1.09] = 99% of oracle (fixed_3); generation only 1.13x, simulator predicted 1.02x | GPU 63->65 C, 2047->2032 MHz
+  supergpqa batch 64: does not fit in GPU memory (recorded as OOM)
+
+over all 14 group x batch cells that fit (geometric mean; worst cell; % of the oracle):
+    method          speedup   worst  of oracle  mean k plain passes same tokens us/decision of decode  gen. only simulated
+    fixed_0          1.000x  1.000x     82.0%    0.00        100%     100.00%         0.0     0.00%     1.000x    1.000x
+    fixed_1          1.120x  0.819x     91.9%    1.00          0%      69.58%         0.0     0.00%     1.134x    1.101x
+    fixed_2          1.147x  0.686x     94.0%    2.00          0%      66.03%         0.0     0.00%     1.158x    1.106x
+    fixed_3          1.161x  0.656x     95.2%    3.00          0%      62.61%         0.0     0.00%     1.173x    1.131x
+    fixed_4          1.122x  0.489x     92.0%    4.00          0%      58.06%         0.0     0.00%     1.121x    1.083x
+    accept_only      1.152x  0.686x     94.5%    2.10          0%      66.03%         8.2     0.02%     1.163x    1.115x
+    lookup_batch     1.209x  1.000x     99.1%    2.86         14%      58.06%         7.9     0.03%     1.235x    1.178x
+    lookup_group     1.218x  1.000x     99.9%    3.00          7%      58.06%         8.0     0.02%     1.249x    1.189x
+    adaptive         1.209x  0.999x     99.1%    2.86         14%      58.06%        16.3     0.05%     1.236x    1.179x
+  'same tokens' = the lowest share of output tokens identical to plain decoding in any cell (greedy, bfloat16: kernels differ between k, so near-ties can flip; float32 is exact, step 2); 'of decode' = the controller's CPU time as a share of generation time (worst cell); 'gen. only' = speedup of the generation phase (prompt pass excluded); 'simulated' = the replay simulator's prediction of that, for the same prompts (sim_controller.py)
+
+per batch size, mean over the prompt groups (speedup: geometric mean): heads = tokens per pass and draft hit rate; GPU = work efficiency (share of computed token positions that become output) and where the rest went (rejected drafts / finished rows)
+    batch  method         tok/pass hit rate work eff rejected   idle  speedup
+        1  fixed_0            1.00        -   100.0%     0.0%   0.0%   1.000x
+        1  fixed_1            1.43    43.4%    71.5%    28.3%   0.0%   1.164x
+        1  fixed_2            1.55    27.4%    51.3%    48.4%   0.0%   1.242x
+        1  fixed_3            1.58    19.2%    39.2%    60.6%   0.0%   1.259x
+        1  fixed_4            1.59    14.9%    31.7%    68.1%   0.0%   1.267x
+        1  accept_only        1.57    26.6%    50.6%    49.2%   0.0%   1.253x
+        1  lookup_batch       1.58    19.2%    39.2%    60.6%   0.0%   1.256x
+        1  lookup_group       1.59    17.4%    36.9%    62.9%   0.0%   1.267x
+        1  adaptive           1.58    19.1%    39.0%    60.7%   0.0%   1.257x
+           best: heads (tokens per pass): fixed_4; GPU work efficiency: fixed_1; speed (end to end): lookup_group
+        4  fixed_0            1.00        -    69.4%     0.0%  30.6%   1.000x
+        4  fixed_1            1.42    42.1%    49.8%    19.8%  30.2%   1.206x
+        4  fixed_2            1.54    26.9%    36.1%    33.8%  29.9%   1.292x
+        4  fixed_3            1.58    19.2%    27.8%    41.9%  30.1%   1.309x
+        4  fixed_4            1.59    14.8%    23.0%    48.5%  28.3%   1.342x
+        4  accept_only        1.55    25.8%    34.9%    34.4%  30.5%   1.294x
+        4  lookup_batch       1.59    14.8%    23.0%    48.5%  28.3%   1.340x
+        4  lookup_group       1.59    14.8%    23.0%    48.5%  28.3%   1.343x
+        4  adaptive           1.59    14.8%    23.0%    48.5%  28.3%   1.341x
+           best: heads (tokens per pass): fixed_4; GPU work efficiency: fixed_1; speed (end to end): lookup_group
+       16  fixed_0            1.00        -    56.5%     0.0%  43.5%   1.000x
+       16  fixed_1            1.42    41.8%    38.7%    15.1%  46.1%   1.100x
+       16  fixed_2            1.53    26.3%    27.0%    24.8%  48.0%   1.125x
+       16  fixed_3            1.57    18.9%    20.8%    31.1%  48.0%   1.156x
+       16  fixed_4            1.58    14.5%    16.7%    35.0%  48.2%   1.108x
+       16  accept_only        1.53    25.5%    26.3%    25.4%  48.2%   1.131x
+       16  lookup_batch       1.57    18.9%    20.8%    31.1%  48.0%   1.153x
+       16  lookup_group       1.57    18.9%    20.8%    31.1%  48.0%   1.156x
+       16  adaptive           1.57    18.9%    20.8%    31.1%  48.0%   1.153x
+           best: heads (tokens per pass): fixed_4; GPU work efficiency: fixed_1; speed (end to end): fixed_3
+       64  fixed_0            1.00        -    61.2%     0.0%  38.9%   1.000x
+       64  fixed_1            1.49    49.1%    40.4%    13.0%  46.4%   0.930x
+       64  fixed_2            1.68    34.0%    30.0%    23.0%  46.9%   0.801x
+       64  fixed_3            1.75    25.1%    23.3%    29.2%  47.3%   0.782x
+       64  fixed_4            1.77    19.3%    18.2%    32.2%  49.4%   0.628x
+       64  accept_only        1.71    30.5%    27.7%    25.0%  47.1%   0.799x
+       64  lookup_batch       1.00        -    61.2%     0.0%  38.9%   1.001x
+       64  lookup_group       1.32    64.7%    52.2%     5.5%  42.3%   1.030x
+       64  adaptive           1.00        -    61.2%     0.0%  38.9%   1.000x
+           best: heads (tokens per pass): fixed_4; GPU work efficiency: lookup_batch; speed (end to end): lookup_group
+  plain decoding is left out of both 'best' choices: it drafts nothing, and no drafting method can beat its work efficiency (drafting only adds positions that may be rejected) - speculation trades wasted work for fewer passes, which pays only while the GPU has spare compute (step 3 roofline). Work efficiency counts every position a pass computes, B x (k+1): output tokens / all; rejected = drafts the base model refused; idle = rows of the batch that had already finished (a static batch keeps computing them; continuous batching, step 5, refills them)
+
+wrote results/controller/: controller_bench.csv, controller_jobs.csv, controller_efficiency.csv, controller_meta.json (then: python plot_hpc.py)
